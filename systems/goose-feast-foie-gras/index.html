@@ -42,225 +42,724 @@ h3{font-size:17px;line-height:1.4;margin:0}.card p{margin:4px 0 0;font-size:14px
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Goose Feast: Fill the Liver&lt;/title&gt;
 &lt;style&gt;
-:root{--bg:#fbf7f0;--fg:#2b2418;--card:#ffffff;--accent:#c2410c;--muted:#6b5e4b;--warn:#b45309;--danger:#b91c1c;--line:#e7dccb}
+:root{--bg:#fbf7f0;--fg:#2b2418;--card:#ffffff;--accent:#c2410c;--muted:#6b5e4b;--warn:#d97706;--danger:#b91c1c;--line:#e7dccb;--plate:#fffaf0;--tray1:#e9d3ae;--tray2:#dcc296;--good:#15803d;--liver:#e9b949}
 @media (prefers-color-scheme: dark){
-:root{--bg:#1c1915;--fg:#f3ece0;--card:#27221c;--accent:#fb923c;--muted:#b7a993;--warn:#fbbf24;--danger:#f87171;--line:#3d352a}
+:root{--bg:#1c1915;--fg:#f3ece0;--card:#27221c;--accent:#fb923c;--muted:#b7a993;--warn:#fbbf24;--danger:#f87171;--line:#3d352a;--plate:#3a3329;--tray1:#4a3d2b;--tray2:#3d3222;--good:#4ade80;--liver:#f0c35a}
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
-main{max-width:720px;margin:0 auto;padding:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
 h1{font-size:1.5rem;margin:.2em 0 .3em}
 h2{font-size:1.1rem;margin:1.2em 0 .4em}
 p{margin:.4em 0}
-.stage{display:flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-#goose{font-size:96px;line-height:1.1;transform-origin:50% 100%;transition:transform .4s ease;user-select:none}
-#mood{font-size:1.05rem;min-height:1.6em;text-align:center;margin:.4em 0 0}
-.meters{width:100%;display:grid;gap:10px;margin-top:12px}
-.meter-head{display:flex;justify-content:space-between;font-size:.9rem}
-.bar{height:18px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}
-.fill{height:100%;width:0;background:var(--accent);transition:width .4s ease}
-#stomachFill{background:var(--warn)}
-#foods{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:6px}
-.food{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;touch-action:manipulation}
-.food .emo{font-size:30px;line-height:1.2}
-.food small{color:var(--muted)}
-.food:hover:not(:disabled),.food:focus-visible:not(:disabled){border-color:var(--accent)}
+.sub{color:var(--muted)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px 16px;position:relative}
+@media (min-width:600px){.stage{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+.gooseWrap{position:relative;display:flex;flex-direction:column;align-items:center}
+#gooseSvg{width:100%;max-width:300px;height:auto;overflow:visible;user-select:none}
+#gooseSvg .eye,#gooseSvg .blush,#gooseSvg .sweat,#gooseSvg .tongue{display:none}
+#gooseSvg[data-face=&quot;hungry&quot;] .e-open,#gooseSvg[data-face=&quot;strain&quot;] .e-open{display:inline}
+#gooseSvg[data-face=&quot;chew&quot;] .e-happy,#gooseSvg[data-face=&quot;chew&quot;] .blush{display:inline}
+#gooseSvg[data-face=&quot;full&quot;] .e-smug,#gooseSvg[data-face=&quot;full&quot;] .blush{display:inline}
+#gooseSvg[data-face=&quot;over&quot;] .e-x,#gooseSvg[data-face=&quot;over&quot;] .tongue{display:inline}
+#gooseSvg[data-face=&quot;strain&quot;] .sweat{display:inline}
+#body{transform-origin:130px 184px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#jaw{transform-origin:49px 50px;transition:transform .15s}
+#upper{transform-origin:49px 46px;transition:transform .15s}
+#gooseSvg[data-open=&quot;1&quot;] #jaw{transform:rotate(-24deg)}
+#gooseSvg[data-open=&quot;1&quot;] #upper{transform:rotate(7deg)}
+#goose{transform-origin:130px 190px}
+#goose.strain{animation:wobble .5s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+#goose.happy{animation:hop .5s ease-out}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--line);color:var(--fg)}
+#combo{position:absolute;top:4px;right:4px;background:var(--accent);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}
+#combo.on{opacity:1;transform:scale(1)}
+#mood{font-size:1.02rem;min-height:2.9em;margin:.2em 0 .6em}
+.meter{margin-top:8px}
+.mhead{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.liverRow{display:flex;gap:12px;align-items:center}
+.liverRow svg{width:92px;flex:none;height:auto;overflow:visible}
+.liverRow&gt;div{flex:1;min-width:0}
+#liverFat{transform-origin:60px 80px;transform:scaleY(0);transition:transform .5s ease}
+#liverGlow{opacity:0;transition:opacity .4s}
+.ready #liverGlow{opacity:1;animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+.bar{position:relative;height:16px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:4px}
+.bar i{position:absolute;top:0;bottom:0;left:0;width:0;transition:width .4s ease,background .3s}
+#liverFill{background:var(--accent)}
+.ready #liverFill{background:var(--good)}
+#stomFill{background:var(--warn)}
+#stomFill.hot{background:var(--danger)}
+.bar .pre{background:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,rgba(255,255,255,.15) 4px 8px);opacity:0;transition:opacity .15s,left .2s,width .2s;border-left:2px solid var(--fg)}
+.bar .pre.on{opacity:1}
+.bar .pre.bad{background:repeating-linear-gradient(45deg,var(--danger) 0 4px,rgba(185,28,28,.4) 4px 8px)}
+.bar.stom::after{content:&quot;&quot;;position:absolute;top:0;bottom:0;left:80%;right:0;background:repeating-linear-gradient(135deg,rgba(185,28,28,.22) 0 5px,transparent 5px 10px);pointer-events:none}
+.hint{font-size:.8rem;color:var(--muted);min-height:1.3em;margin-top:2px}
+.tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;padding:10px;border-radius:18px;background:linear-gradient(180deg,var(--tray1),var(--tray2));border:1px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.food{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 4px 8px;cursor:grab;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;touch-action:manipulation;user-select:none;-webkit-user-select:none;position:relative;transition:transform .15s,border-color .15s,box-shadow .15s}
+.food:hover:not(:disabled),.food:focus-visible:not(:disabled){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.food:active:not(:disabled){transform:scale(.96)}
+.food .plate{position:relative;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--plate),var(--line));display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.food:hover:not(:disabled) .plate{transform:rotate(-4deg) scale(1.06)}
+.food .ic{width:56px;height:56px;pointer-events:none}
+.food .nm{font-size:.86rem;font-weight:600}
+.food .st{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.food .st span{font-size:.7rem;border-radius:99px;padding:0 6px;color:#fff}
+.food .st .l{background:#b45309}
+.food .st .s{background:#a16207}
+.steam{position:absolute;top:-8px;left:50%;width:30px;height:20px;margin-left:-15px;pointer-events:none;opacity:0}
+.hot .steam{opacity:1}
+.steam path{fill:none;stroke:#9aa3ad;stroke-width:2;stroke-linecap:round;animation:steam 2.2s ease-in-out infinite}
+.steam path+path{animation-delay:1.1s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-6px)}}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .btn{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.go{background:var(--accent);color:#fff;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+body.dragging,body.dragging *{cursor:grabbing!important}
+#fx{height:0}
+#fx .fly,#fx .ghost{position:fixed;left:0;top:0;width:56px;height:56px;pointer-events:none;z-index:50;transform-origin:50% 50%}
+#fx .ghost{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+#fx .pop{position:fixed;left:0;top:0;pointer-events:none;z-index:60;font-weight:800;font-size:1rem;white-space:nowrap;text-shadow:0 1px 0 var(--card),0 0 4px var(--card)}
+#fx .crumb{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:55}
+#result:empty{display:none}
+.res{margin-top:12px;background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden}
+.res h3{margin:.1em 0 .3em;font-size:1.15rem}
+.res&gt;h3,.res&gt;p{padding-right:76px}
+.res h3:focus{outline:none}
+.stamp{position:absolute;top:10px;right:14px;width:64px;height:64px;border-radius:50%;border:4px solid var(--accent);color:var(--accent);font-size:2.4rem;font-weight:900;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);animation:stamp .5s cubic-bezier(.3,1.6,.5,1)}
+.stamp.B{border-color:var(--warn);color:var(--warn)}
+.stamp.C,.stamp.X{border-color:var(--danger);color:var(--danger)}
+@keyframes stamp{0%{transform:rotate(-12deg) scale(3);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+.collage{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.collage .it{position:relative;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--plate),var(--line))}
+.collage .it svg{width:40px;height:40px;margin:3px}
+.collage .it b{position:absolute;right:-4px;bottom:-4px;background:var(--accent);color:#fff;font-size:.7rem;border-radius:99px;padding:0 5px}
+.res textarea{width:100%;font:inherit;font-size:.85rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:6px;resize:none}
+.note{font-size:.85rem;color:var(--muted)}
 #log{list-style:none;padding:0;margin:0;max-height:200px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
-#log li{padding:6px 10px;border-bottom:1px solid var(--line);font-size:.95rem}
+#log li{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--line);font-size:.92rem}
+#log li svg{width:26px;height:26px;flex:none}
+#log li em{margin-left:auto;font-style:normal;color:var(--muted);font-size:.8rem;text-align:right}
 #log li:last-child{border-bottom:none}
 #log:empty::before{content:&quot;Nothing eaten yet.&quot;;display:block;padding:8px 10px;color:var(--muted)}
-#result{min-height:3em;margin:.6em 0 0;font-weight:600}
-.note{font-size:.85rem;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
+&lt;svg width=&quot;0&quot; height=&quot;0&quot; style=&quot;position:absolute&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;defs&gt;
+&lt;g id=&quot;f-sushi&quot;&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;53&quot; rx=&quot;27&quot; ry=&quot;4&quot; fill=&quot;#000&quot; opacity=&quot;.12&quot;/&gt;
+&lt;rect x=&quot;31&quot; y=&quot;38&quot; width=&quot;28&quot; height=&quot;14&quot; rx=&quot;7&quot; fill=&quot;#fffdf6&quot; stroke=&quot;#d9d2c0&quot;/&gt;
+&lt;rect x=&quot;29&quot; y=&quot;29&quot; width=&quot;32&quot; height=&quot;13&quot; rx=&quot;5&quot; fill=&quot;#ffd23f&quot;/&gt;
+&lt;rect x=&quot;41&quot; y=&quot;27&quot; width=&quot;8&quot; height=&quot;26&quot; rx=&quot;1&quot; fill=&quot;#24332c&quot;/&gt;
+&lt;rect x=&quot;5&quot; y=&quot;36&quot; width=&quot;28&quot; height=&quot;15&quot; rx=&quot;7.5&quot; fill=&quot;#fffdf6&quot; stroke=&quot;#d9d2c0&quot;/&gt;
+&lt;path d=&quot;M3 38C6 22 32 22 35 38C27 34 11 34 3 38Z&quot; fill=&quot;#ff8a6b&quot;/&gt;
+&lt;path d=&quot;M11 28q3 3 2 7M19 26q3 3 2 8M27 28q3 3 1 7&quot; stroke=&quot;#ffd2c4&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-hamburg&quot;&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;44&quot; rx=&quot;29&quot; ry=&quot;11&quot; fill=&quot;#f6f6f6&quot; stroke=&quot;#d2d2d2&quot;/&gt;
+&lt;path d=&quot;M9 37C9 21 55 21 55 37C55 48 9 48 9 37Z&quot; fill=&quot;#6a3319&quot;/&gt;
+&lt;path d=&quot;M13 35C15 26 49 26 51 35C47 42 17 42 13 35Z&quot; fill=&quot;#a0522d&quot;/&gt;
+&lt;path d=&quot;M16 33C25 29 40 29 48 33C44 38 20 38 16 33Z&quot; fill=&quot;#5a2a14&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M21 35l8-6M30 37l10-7M38 35l6-4&quot; stroke=&quot;#4a2410&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;circle cx=&quot;46&quot; cy=&quot;28&quot; r=&quot;3.5&quot; fill=&quot;#3a9d4d&quot;/&gt;&lt;circle cx=&quot;43&quot; cy=&quot;26&quot; r=&quot;2.5&quot; fill=&quot;#56b866&quot;/&gt;
+&lt;circle cx=&quot;14&quot; cy=&quot;45&quot; r=&quot;4.5&quot; fill=&quot;#f28c28&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;48&quot; r=&quot;3.5&quot; fill=&quot;#f6c453&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-noodles&quot;&gt;
+&lt;path d=&quot;M6 30H58C58 48 47 59 32 59C17 59 6 48 6 30Z&quot; fill=&quot;#d9482b&quot;/&gt;
+&lt;path d=&quot;M6 30H58&quot; stroke=&quot;#a5321b&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;path d=&quot;M9 40C20 44 44 44 55 40&quot; stroke=&quot;#f6d365&quot; stroke-width=&quot;0&quot; fill=&quot;none&quot;/&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;30&quot; rx=&quot;26&quot; ry=&quot;8&quot; fill=&quot;#f6d365&quot;/&gt;
+&lt;path d=&quot;M10 30q5-5 10 0t10 0t10 0t10 0M12 33q5-4 10 0t10 0t10 0t8 0&quot; stroke=&quot;#e7b93c&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;ellipse cx=&quot;22&quot; cy=&quot;28&quot; rx=&quot;7&quot; ry=&quot;5&quot; fill=&quot;#fff&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;28&quot; r=&quot;3&quot; fill=&quot;#ffb300&quot;/&gt;
+&lt;rect x=&quot;38&quot; y=&quot;22&quot; width=&quot;9&quot; height=&quot;12&quot; rx=&quot;1&quot; fill=&quot;#1d2d27&quot; transform=&quot;rotate(12 42 28)&quot;/&gt;
+&lt;circle cx=&quot;34&quot; cy=&quot;31&quot; r=&quot;3&quot; fill=&quot;#7bc67b&quot;/&gt;
+&lt;path d=&quot;M44 6L30 28M50 8L36 29&quot; stroke=&quot;#c9a060&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-pasta&quot;&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;42&quot; rx=&quot;29&quot; ry=&quot;13&quot; fill=&quot;#f6f6f6&quot; stroke=&quot;#d2d2d2&quot;/&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;38&quot; rx=&quot;22&quot; ry=&quot;9.5&quot; fill=&quot;#f4cf5a&quot;/&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;35&quot; rx=&quot;16&quot; ry=&quot;7&quot; fill=&quot;#f7da78&quot;/&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;32&quot; rx=&quot;10&quot; ry=&quot;4.5&quot; fill=&quot;#f4cf5a&quot;/&gt;
+&lt;path d=&quot;M14 38q18 8 36 0M18 34q14 6 28 0M22 31q10 4 20 0&quot; stroke=&quot;#d9a92a&quot; stroke-width=&quot;1.5&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M20 30C24 22 40 22 44 30C40 34 24 34 20 30Z&quot; fill=&quot;#d62f2f&quot;/&gt;
+&lt;circle cx=&quot;28&quot; cy=&quot;29&quot; r=&quot;2.4&quot; fill=&quot;#b01f1f&quot;/&gt;&lt;circle cx=&quot;38&quot; cy=&quot;29&quot; r=&quot;2.4&quot; fill=&quot;#b01f1f&quot;/&gt;
+&lt;path d=&quot;M30 22c3-5 9-4 9 1c-4 3-8 2-9-1Z&quot; fill=&quot;#2f9e4a&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-pizza&quot;&gt;
+&lt;path d=&quot;M32 60L5 17Q32 3 59 17Z&quot; fill=&quot;#f4c26a&quot;/&gt;
+&lt;path d=&quot;M32 54L11 21Q32 11 53 21Z&quot; fill=&quot;#ffd96b&quot;/&gt;
+&lt;path d=&quot;M5 17Q32 3 59 17&quot; stroke=&quot;#d99a45&quot; stroke-width=&quot;7&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;circle cx=&quot;24&quot; cy=&quot;26&quot; r=&quot;5.5&quot; fill=&quot;#c62f2f&quot;/&gt;&lt;circle cx=&quot;40&quot; cy=&quot;26&quot; r=&quot;5.5&quot; fill=&quot;#c62f2f&quot;/&gt;&lt;circle cx=&quot;32&quot; cy=&quot;40&quot; r=&quot;5.5&quot; fill=&quot;#c62f2f&quot;/&gt;
+&lt;circle cx=&quot;31&quot; cy=&quot;25&quot; r=&quot;2.2&quot; fill=&quot;#3a9d4d&quot;/&gt;&lt;circle cx=&quot;26&quot; cy=&quot;36&quot; r=&quot;2&quot; fill=&quot;#3a9d4d&quot;/&gt;&lt;circle cx=&quot;38&quot; cy=&quot;36&quot; r=&quot;2&quot; fill=&quot;#3a9d4d&quot;/&gt;
+&lt;path d=&quot;M18 22l2 3M44 21l-2 3M30 47l2 3&quot; stroke=&quot;#fff3c4&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-bento&quot;&gt;
+&lt;rect x=&quot;4&quot; y=&quot;12&quot; width=&quot;56&quot; height=&quot;42&quot; rx=&quot;7&quot; fill=&quot;#33282a&quot;/&gt;
+&lt;rect x=&quot;8&quot; y=&quot;16&quot; width=&quot;24&quot; height=&quot;34&quot; rx=&quot;4&quot; fill=&quot;#fffdf6&quot;/&gt;
+&lt;circle cx=&quot;20&quot; cy=&quot;30&quot; r=&quot;3.6&quot; fill=&quot;#d33a4f&quot;/&gt;
+&lt;path d=&quot;M12 24h.1M26 22h.1M14 40h.1M25 42h.1M18 46h.1M28 34h.1&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;rect x=&quot;35&quot; y=&quot;16&quot; width=&quot;21&quot; height=&quot;14&quot; rx=&quot;3&quot; fill=&quot;#ffd23f&quot;/&gt;
+&lt;path d=&quot;M38 20h15M38 25h15&quot; stroke=&quot;#e8b422&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;rect x=&quot;35&quot; y=&quot;33&quot; width=&quot;21&quot; height=&quot;17&quot; rx=&quot;3&quot; fill=&quot;#6fae56&quot;/&gt;
+&lt;circle cx=&quot;41&quot; cy=&quot;41&quot; r=&quot;4.5&quot; fill=&quot;#e65c3c&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;41&quot; r=&quot;4.5&quot; fill=&quot;#f4a43a&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-chicken&quot;&gt;
+&lt;ellipse cx=&quot;38&quot; cy=&quot;27&quot; rx=&quot;22&quot; ry=&quot;17&quot; transform=&quot;rotate(-35 38 27)&quot; fill=&quot;#c9751c&quot;/&gt;
+&lt;ellipse cx=&quot;38&quot; cy=&quot;27&quot; rx=&quot;19&quot; ry=&quot;14&quot; transform=&quot;rotate(-35 38 27)&quot; fill=&quot;#e19a3a&quot;/&gt;
+&lt;path d=&quot;M29 18l3 3M38 14l2 4M44 27l4 2M33 32l3 3M26 28l3 2M40 22l3 3&quot; stroke=&quot;#f6c46f&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M22 42L9 55&quot; stroke=&quot;#fff3df&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;circle cx=&quot;6&quot; cy=&quot;55&quot; r=&quot;4&quot; fill=&quot;#fff3df&quot;/&gt;&lt;circle cx=&quot;11&quot; cy=&quot;58&quot; r=&quot;4&quot; fill=&quot;#fff3df&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-donut&quot;&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;57&quot; rx=&quot;22&quot; ry=&quot;3&quot; fill=&quot;#000&quot; opacity=&quot;.12&quot;/&gt;
+&lt;path fill-rule=&quot;evenodd&quot; d=&quot;M32 9a24 24 0 1 0 .01 0ZM32 26a7 7 0 1 1-.01 0Z&quot; fill=&quot;#e0a05a&quot;/&gt;
+&lt;path fill-rule=&quot;evenodd&quot; d=&quot;M32 12c-4 0-8 1-11 3-5 3-8 8-8 14 0 6 3 11 8 14 3 2 7 3 11 3 4 0 8-1 11-3 5-3 8-8 8-14 0-6-3-11-8-14-3-2-7-3-11-3ZM32 25a6 6 0 1 1-.01 0Z&quot; fill=&quot;#ff8fb1&quot;/&gt;
+&lt;path d=&quot;M20 20l5 3M44 22l-5 3M18 34l5-2M44 36l-5-1M30 46l.5-5M38 16l-3 4&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M24 16l3 2M46 30l3-2M26 44l3-2&quot; stroke=&quot;#4aa8ff&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M36 44l2-3M15 28l3-1&quot; stroke=&quot;#ffe34a&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-cake&quot;&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;55&quot; rx=&quot;28&quot; ry=&quot;4&quot; fill=&quot;#f6f6f6&quot; stroke=&quot;#d2d2d2&quot;/&gt;
+&lt;rect x=&quot;8&quot; y=&quot;30&quot; width=&quot;48&quot; height=&quot;24&quot; rx=&quot;3&quot; fill=&quot;#ffe3a1&quot;/&gt;
+&lt;rect x=&quot;8&quot; y=&quot;40&quot; width=&quot;48&quot; height=&quot;5&quot; fill=&quot;#fff&quot;/&gt;
+&lt;rect x=&quot;8&quot; y=&quot;30&quot; width=&quot;48&quot; height=&quot;4&quot; fill=&quot;#ffe3a1&quot;/&gt;
+&lt;path d=&quot;M6 30Q6 22 14 24Q20 14 32 22Q44 14 50 24Q58 22 58 30Q50 36 44 30Q38 38 32 30Q26 38 20 30Q14 36 6 30Z&quot; fill=&quot;#ff8fb1&quot;/&gt;
+&lt;path d=&quot;M32 8c-8 0-9 12 0 15c9-3 8-15 0-15Z&quot; fill=&quot;#e0243a&quot;/&gt;
+&lt;path d=&quot;M28 9q4 4 8 0&quot; stroke=&quot;#2f9e4a&quot; stroke-width=&quot;2.5&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M28 14h.1M33 16h.1M36 12h.1&quot; stroke=&quot;#ffd6d6&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-icecream&quot;&gt;
+&lt;path d=&quot;M19 32L32 62L45 32Z&quot; fill=&quot;#e0a458&quot;/&gt;
+&lt;path d=&quot;M23 38l15 15M28 36l12 12M20 34l8 18M36 34l-12 22M44 34l-10 22&quot; stroke=&quot;#b97d33&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;circle cx=&quot;32&quot; cy=&quot;27&quot; r=&quot;15&quot; fill=&quot;#ffb3c6&quot;/&gt;
+&lt;path d=&quot;M17 30Q20 38 24 32Q28 40 32 33Q36 40 40 32Q44 38 47 30Z&quot; fill=&quot;#ffb3c6&quot;/&gt;
+&lt;circle cx=&quot;32&quot; cy=&quot;14&quot; r=&quot;11&quot; fill=&quot;#9ae6c3&quot;/&gt;
+&lt;path d=&quot;M24 20a11 11 0 0 1 16 0&quot; stroke=&quot;#7fd2ab&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;32&quot; cy=&quot;3.5&quot; r=&quot;3.2&quot; fill=&quot;#d62f4f&quot;/&gt;
+&lt;path d=&quot;M32 3c2-3 4-3 5-3&quot; stroke=&quot;#2f9e4a&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M24 24h.1M38 27h.1M30 30h.1&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;f-salad&quot;&gt;
+&lt;ellipse cx=&quot;32&quot; cy=&quot;22&quot; rx=&quot;25&quot; ry=&quot;12&quot; fill=&quot;#5fb548&quot;/&gt;
+&lt;ellipse cx=&quot;22&quot; cy=&quot;20&quot; rx=&quot;11&quot; ry=&quot;7&quot; fill=&quot;#7cd065&quot;/&gt;
+&lt;ellipse cx=&quot;42&quot; cy=&quot;22&quot; rx=&quot;11&quot; ry=&quot;7&quot; fill=&quot;#4fa23c&quot;/&gt;
+&lt;circle cx=&quot;26&quot; cy=&quot;17&quot; r=&quot;5&quot; fill=&quot;#e0453a&quot;/&gt;&lt;circle cx=&quot;41&quot; cy=&quot;15&quot; r=&quot;4.5&quot; fill=&quot;#e0453a&quot;/&gt;
+&lt;circle cx=&quot;33&quot; cy=&quot;24&quot; r=&quot;4.5&quot; fill=&quot;#d6e8a2&quot; stroke=&quot;#9fc060&quot;/&gt;
+&lt;circle cx=&quot;20&quot; cy=&quot;26&quot; r=&quot;2&quot; fill=&quot;#ffd23f&quot;/&gt;&lt;circle cx=&quot;46&quot; cy=&quot;26&quot; r=&quot;2&quot; fill=&quot;#ffd23f&quot;/&gt;&lt;circle cx=&quot;30&quot; cy=&quot;13&quot; r=&quot;2&quot; fill=&quot;#ffd23f&quot;/&gt;
+&lt;path d=&quot;M5 24H59C59 42 48 56 32 56C16 56 5 42 5 24Z&quot; fill=&quot;#f2f2ef&quot; stroke=&quot;#cfcfc8&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;path d=&quot;M12 30Q16 46 30 50&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.8&quot;/&gt;
+&lt;/g&gt;
+&lt;/defs&gt;&lt;/svg&gt;
 &lt;main&gt;
 &lt;h1&gt;Goose Feast: Fill the Liver&lt;/h1&gt;
-&lt;p&gt;Feed the goose from the tray. Fill the liver, but stop before the stomach overflows.&lt;/p&gt;
+&lt;p class=&quot;sub&quot;&gt;Drag a food to the goose&#x27;s beak, or tap it. Fill the liver, but stop before the stomach overflows.&lt;/p&gt;
 
-&lt;section class=&quot;stage&quot; aria-label=&quot;Goose&quot;&gt;
-  &lt;div id=&quot;goose&quot; aria-hidden=&quot;true&quot;&gt;🪿&lt;/div&gt;
-  &lt;p id=&quot;mood&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;The goose is hungry.&lt;/p&gt;
-  &lt;div class=&quot;meters&quot;&gt;
-    &lt;div&gt;
-      &lt;div class=&quot;meter-head&quot;&gt;&lt;span&gt;Liver fat&lt;/span&gt;&lt;span id=&quot;liverTxt&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;bar&quot; id=&quot;liverBar&quot; role=&quot;progressbar&quot; aria-label=&quot;Liver fat&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;&lt;div id=&quot;liverFill&quot; class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;section class=&quot;stage&quot; id=&quot;stage&quot; aria-label=&quot;Goose and meters&quot;&gt;
+  &lt;div class=&quot;gooseWrap&quot;&gt;
+    &lt;svg id=&quot;gooseSvg&quot; viewBox=&quot;0 0 260 200&quot; data-face=&quot;hungry&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+      &lt;ellipse cx=&quot;130&quot; cy=&quot;190&quot; rx=&quot;86&quot; ry=&quot;7&quot; fill=&quot;#000&quot; opacity=&quot;.1&quot;/&gt;
+      &lt;g id=&quot;goose&quot;&gt;
+        &lt;g id=&quot;body&quot;&gt;
+          &lt;path d=&quot;M196 128L248 108L238 142L204 158Z&quot; fill=&quot;#fff&quot; stroke=&quot;#b9b09a&quot; stroke-width=&quot;2.5&quot; stroke-linejoin=&quot;round&quot;/&gt;
+          &lt;ellipse cx=&quot;130&quot; cy=&quot;140&quot; rx=&quot;78&quot; ry=&quot;44&quot; fill=&quot;#fff&quot; stroke=&quot;#b9b09a&quot; stroke-width=&quot;2.5&quot;/&gt;
+          &lt;path d=&quot;M96 136C120 110 176 118 198 140C172 162 118 166 96 136Z&quot; fill=&quot;#eef1f5&quot; stroke=&quot;#b9b09a&quot; stroke-width=&quot;2&quot;/&gt;
+          &lt;path d=&quot;M120 138q20-10 44-2M124 146q20-8 40-2&quot; stroke=&quot;#cfd6df&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;ellipse cx=&quot;112&quot; cy=&quot;186&quot; rx=&quot;12&quot; ry=&quot;4&quot; fill=&quot;#ff9f1c&quot;/&gt;&lt;ellipse cx=&quot;152&quot; cy=&quot;186&quot; rx=&quot;12&quot; ry=&quot;4&quot; fill=&quot;#ff9f1c&quot;/&gt;
+        &lt;/g&gt;
+        &lt;path d=&quot;M98 122C76 108 86 84 70 56&quot; stroke=&quot;#b9b09a&quot; stroke-width=&quot;26&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;path d=&quot;M98 122C76 108 86 84 70 56&quot; stroke=&quot;#fff&quot; stroke-width=&quot;22&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;circle cx=&quot;66&quot; cy=&quot;42&quot; r=&quot;19&quot; fill=&quot;#fff&quot; stroke=&quot;#b9b09a&quot; stroke-width=&quot;2.5&quot;/&gt;
+        &lt;path id=&quot;upper&quot; d=&quot;M49 38L22 44Q19 47 23 49L50 47Z&quot; fill=&quot;#ff9f1c&quot; stroke=&quot;#d97f00&quot; stroke-width=&quot;1.2&quot; stroke-linejoin=&quot;round&quot;/&gt;
+        &lt;g id=&quot;jaw&quot;&gt;&lt;path d=&quot;M50 48L25 49Q23 52 27 54L51 55Z&quot; fill=&quot;#f08a00&quot; stroke=&quot;#d97f00&quot; stroke-width=&quot;1.2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path class=&quot;tongue&quot; d=&quot;M30 52q3 7 7 0Z&quot; fill=&quot;#ff6b81&quot;/&gt;&lt;/g&gt;
+        &lt;circle id=&quot;mouth&quot; cx=&quot;30&quot; cy=&quot;50&quot; r=&quot;3&quot; fill=&quot;none&quot;/&gt;
+        &lt;g class=&quot;eye e-open&quot;&gt;&lt;circle cx=&quot;60&quot; cy=&quot;37&quot; r=&quot;3.4&quot; fill=&quot;#222&quot;/&gt;&lt;circle cx=&quot;61&quot; cy=&quot;36&quot; r=&quot;1.1&quot; fill=&quot;#fff&quot;/&gt;&lt;/g&gt;
+        &lt;path class=&quot;eye e-happy&quot; d=&quot;M54 38q4-6 8 0&quot; stroke=&quot;#222&quot; stroke-width=&quot;2.4&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;path class=&quot;eye e-smug&quot; d=&quot;M54 36h8M55 38q3 3 6 0&quot; stroke=&quot;#222&quot; stroke-width=&quot;2.2&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;path class=&quot;eye e-x&quot; d=&quot;M55 33l8 8M63 33l-8 8&quot; stroke=&quot;#222&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;ellipse class=&quot;blush&quot; cx=&quot;68&quot; cy=&quot;46&quot; rx=&quot;5&quot; ry=&quot;3&quot; fill=&quot;#ff8fa3&quot; opacity=&quot;.65&quot;/&gt;
+        &lt;path class=&quot;sweat&quot; d=&quot;M88 24q-6 9 0 12q6-3 0-12Z&quot; fill=&quot;#6ec6ff&quot; stroke=&quot;#3b9ae0&quot; stroke-width=&quot;1&quot;/&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;span id=&quot;combo&quot; class=&quot;chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;p id=&quot;mood&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;The goose is hungry.&lt;/p&gt;
+    &lt;div class=&quot;meter&quot; id=&quot;liverMeter&quot;&gt;
+      &lt;div class=&quot;mhead&quot;&gt;&lt;span&gt;Liver fat&lt;/span&gt;&lt;span id=&quot;liverTxt&quot;&gt;0 / 80&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;liverRow&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 120 80&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+          &lt;defs&gt;&lt;clipPath id=&quot;lc&quot;&gt;&lt;path id=&quot;lp&quot; d=&quot;M8 42C8 18 40 6 72 10C98 13 114 28 112 46C110 62 86 74 60 72C46 71 40 64 30 64C16 64 8 56 8 42Z&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;
+          &lt;g clip-path=&quot;url(#lc)&quot;&gt;&lt;rect width=&quot;120&quot; height=&quot;80&quot; fill=&quot;#7a2e2a&quot;/&gt;&lt;rect id=&quot;liverFat&quot; width=&quot;120&quot; height=&quot;80&quot; fill=&quot;#f3d58a&quot;/&gt;&lt;ellipse cx=&quot;38&quot; cy=&quot;26&quot; rx=&quot;18&quot; ry=&quot;8&quot; fill=&quot;#fff&quot; opacity=&quot;.18&quot;/&gt;&lt;/g&gt;
+          &lt;path d=&quot;M8 42C8 18 40 6 72 10C98 13 114 28 112 46C110 62 86 74 60 72C46 71 40 64 30 64C16 64 8 56 8 42Z&quot; fill=&quot;none&quot; stroke=&quot;#4a1a17&quot; stroke-width=&quot;2.5&quot;/&gt;
+          &lt;path id=&quot;liverGlow&quot; d=&quot;M8 42C8 18 40 6 72 10C98 13 114 28 112 46C110 62 86 74 60 72C46 71 40 64 30 64C16 64 8 56 8 42Z&quot; fill=&quot;none&quot; stroke=&quot;#ffe27a&quot; stroke-width=&quot;5&quot;/&gt;
+        &lt;/svg&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;bar&quot; id=&quot;liverBar&quot; role=&quot;progressbar&quot; aria-label=&quot;Liver fat&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;&lt;i id=&quot;liverFill&quot;&gt;&lt;/i&gt;&lt;i id=&quot;liverPre&quot; class=&quot;pre&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+          &lt;div class=&quot;hint&quot; id=&quot;liverHint&quot;&gt;Goal: 80 liver points.&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div&gt;
-      &lt;div class=&quot;meter-head&quot;&gt;&lt;span&gt;Stomach&lt;/span&gt;&lt;span id=&quot;stomachTxt&quot;&gt;0 / 100&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;bar&quot; id=&quot;stomachBar&quot; role=&quot;progressbar&quot; aria-label=&quot;Stomach fullness&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;&lt;div id=&quot;stomachFill&quot; class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;meter&quot;&gt;
+      &lt;div class=&quot;mhead&quot;&gt;&lt;span&gt;Stomach&lt;/span&gt;&lt;span id=&quot;stomTxt&quot;&gt;0 / 100&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;bar stom&quot; id=&quot;stomBar&quot; role=&quot;progressbar&quot; aria-label=&quot;Stomach fullness&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;&lt;i id=&quot;stomFill&quot;&gt;&lt;/i&gt;&lt;i id=&quot;stomPre&quot; class=&quot;pre&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class=&quot;hint&quot; id=&quot;stomHint&quot;&gt;Past 100 and the goose gives up.&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/section&gt;
 
 &lt;h2&gt;Food tray&lt;/h2&gt;
-&lt;div id=&quot;foods&quot;&gt;&lt;/div&gt;
-&lt;p class=&quot;note&quot;&gt;Points are made-up game numbers. They are not real calories or real feeding amounts. The goal is 60 points for the liver. The stomach limit is 100.&lt;/p&gt;
+&lt;div id=&quot;foods&quot; class=&quot;tray&quot; role=&quot;group&quot; aria-label=&quot;Food tray&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;Hover or focus a food to preview what it does. Different foods in a row give a combo bonus; the same food twice adds less fat. Points are made-up game numbers. They are not real calories or real feeding amounts.&lt;/p&gt;
 
 &lt;div class=&quot;row&quot;&gt;
-  &lt;button type=&quot;button&quot; id=&quot;finish&quot; class=&quot;btn&quot;&gt;Finish: serve the liver&lt;/button&gt;
+  &lt;button type=&quot;button&quot; id=&quot;finish&quot; class=&quot;btn go&quot; disabled&gt;Finish: serve the liver&lt;/button&gt;
   &lt;button type=&quot;button&quot; id=&quot;reset&quot; class=&quot;btn&quot;&gt;Start over&lt;/button&gt;
 &lt;/div&gt;
-&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
 
 &lt;h2&gt;What the goose ate&lt;/h2&gt;
 &lt;ul id=&quot;log&quot; aria-label=&quot;Food log&quot;&gt;&lt;/ul&gt;
 &lt;/main&gt;
+&lt;div id=&quot;fx&quot;&gt;&lt;/div&gt;
 
 &lt;script&gt;
 (function () {
+  &#x27;use strict&#x27;;
   var FOODS = [
-    { id: &#x27;sushi&#x27;,    name: &#x27;Sushi&#x27;,          emo: &#x27;🍣&#x27;, pts: 3 },
-    { id: &#x27;hamburg&#x27;,  name: &#x27;Hamburg steak&#x27;,  emo: &#x27;🥩&#x27;, pts: 5 },
-    { id: &#x27;noodles&#x27;,  name: &#x27;Noodles&#x27;,        emo: &#x27;🍜&#x27;, pts: 4 },
-    { id: &#x27;pasta&#x27;,    name: &#x27;Pasta&#x27;,          emo: &#x27;🍝&#x27;, pts: 4 },
-    { id: &#x27;pizza&#x27;,    name: &#x27;Pizza&#x27;,          emo: &#x27;🍕&#x27;, pts: 5 },
-    { id: &#x27;bento&#x27;,    name: &#x27;Bento box&#x27;,      emo: &#x27;🍱&#x27;, pts: 3 },
-    { id: &#x27;chicken&#x27;,  name: &#x27;Fried chicken&#x27;,  emo: &#x27;🍗&#x27;, pts: 4 },
-    { id: &#x27;donut&#x27;,    name: &#x27;Donut&#x27;,          emo: &#x27;🍩&#x27;, pts: 3 },
-    { id: &#x27;cake&#x27;,     name: &#x27;Cake&#x27;,           emo: &#x27;🍰&#x27;, pts: 4 },
-    { id: &#x27;icecream&#x27;, name: &#x27;Ice cream&#x27;,      emo: &#x27;🍨&#x27;, pts: 2 },
-    { id: &#x27;salad&#x27;,    name: &#x27;Salad&#x27;,          emo: &#x27;🥗&#x27;, pts: 1 }
+    { id: &#x27;sushi&#x27;,    name: &#x27;Sushi&#x27;,         fat: 4, bulk: 6, hot: false },
+    { id: &#x27;hamburg&#x27;,  name: &#x27;Hamburg steak&#x27;, fat: 8, bulk: 11, hot: true },
+    { id: &#x27;noodles&#x27;,  name: &#x27;Noodles&#x27;,       fat: 4, bulk: 8, hot: true },
+    { id: &#x27;pasta&#x27;,    name: &#x27;Pasta&#x27;,         fat: 5, bulk: 8, hot: true },
+    { id: &#x27;pizza&#x27;,    name: &#x27;Pizza&#x27;,         fat: 7, bulk: 11, hot: true },
+    { id: &#x27;bento&#x27;,    name: &#x27;Bento box&#x27;,     fat: 4, bulk: 7, hot: false },
+    { id: &#x27;chicken&#x27;,  name: &#x27;Fried chicken&#x27;, fat: 7, bulk: 10, hot: true },
+    { id: &#x27;donut&#x27;,    name: &#x27;Donut&#x27;,         fat: 6, bulk: 7, hot: false },
+    { id: &#x27;cake&#x27;,     name: &#x27;Cake&#x27;,          fat: 6, bulk: 8, hot: false },
+    { id: &#x27;icecream&#x27;, name: &#x27;Ice cream&#x27;,     fat: 5, bulk: 4, hot: false },
+    { id: &#x27;salad&#x27;,    name: &#x27;Salad&#x27;,         fat: 1, bulk: 7, hot: false }
   ];
-  var LIVER_GOAL = 60;
-  var STOMACH_MAX = 100;
-
-  var fed = 0, log = [], over = false, done = false;
-  var reduceMotion = window.matchMedia &amp;&amp; window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+  var BY_ID = {};
+  FOODS.forEach(function (f) { BY_ID[f.id] = f; });
+  var GOAL = 80, MAX = 100;
+  var RM = !!(window.matchMedia &amp;&amp; window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches);
+  var NS = &#x27;http://www.w3.org/2000/svg&#x27;;
 
   function $(id) { return document.getElementById(id); }
-  var goose = $(&#x27;goose&#x27;);
+  var gooseSvg = $(&#x27;gooseSvg&#x27;), gooseG = $(&#x27;goose&#x27;), bodyG = $(&#x27;body&#x27;), jaw = $(&#x27;jaw&#x27;), fx = $(&#x27;fx&#x27;);
+  var S, gen = 0, best = 0, faceTimer = 0, comboTimer = 0, drag = null, suppress = false;
 
-  function gooseScale() {
-    return 1 + Math.min(fed, STOMACH_MAX) / 200;
+  function fresh() {
+    return { liver: 0, stomach: 0, log: [], last: null, combo: 0, bonus: 0, kinds: {}, over: false, done: false, pending: 0 };
+  }
+
+  function icon(id, cls) {
+    var s = document.createElementNS(NS, &#x27;svg&#x27;);
+    s.setAttribute(&#x27;viewBox&#x27;, &#x27;0 0 64 64&#x27;);
+    if (cls) s.setAttribute(&#x27;class&#x27;, cls);
+    s.setAttribute(&#x27;aria-hidden&#x27;, &#x27;true&#x27;);
+    var u = document.createElementNS(NS, &#x27;use&#x27;);
+    u.setAttribute(&#x27;href&#x27;, &#x27;#f-&#x27; + id);
+    s.appendChild(u);
+    return s;
+  }
+
+  /* what a food would do right now */
+  function effect(f) {
+    var fat = f.fat, note = &#x27;&#x27;;
+    var c = S.last === f.id ? 0 : S.combo + 1;
+    if (S.last === f.id) { fat = Math.max(1, Math.round(f.fat / 2)); note = &#x27;bored&#x27;; }
+    else if (c &gt;= 3) { fat += 1; note = &#x27;combo&#x27;; }
+    return { fat: fat, bulk: f.bulk, note: note, combo: c };
   }
 
   function buildTray() {
-    var foodsEl = $(&#x27;foods&#x27;);
-    foodsEl.innerHTML = &#x27;&#x27;;
+    var el = $(&#x27;foods&#x27;);
+    el.innerHTML = &#x27;&#x27;;
     FOODS.forEach(function (f) {
       var b = document.createElement(&#x27;button&#x27;);
       b.type = &#x27;button&#x27;;
-      b.className = &#x27;food&#x27;;
-      b.setAttribute(&#x27;aria-label&#x27;, &#x27;Feed the goose &#x27; + f.name + &#x27;, &#x27; + f.pts + &#x27; points&#x27;);
-      var emo = document.createElement(&#x27;span&#x27;);
-      emo.className = &#x27;emo&#x27;;
-      emo.setAttribute(&#x27;aria-hidden&#x27;, &#x27;true&#x27;);
-      emo.textContent = f.emo;
-      var name = document.createElement(&#x27;span&#x27;);
-      name.textContent = f.name;
-      var pts = document.createElement(&#x27;small&#x27;);
-      pts.textContent = &#x27;+&#x27; + f.pts + &#x27; pts&#x27;;
-      b.appendChild(emo);
-      b.appendChild(name);
-      b.appendChild(pts);
-      b.addEventListener(&#x27;click&#x27;, function () { feed(f); });
-      foodsEl.appendChild(b);
+      b.className = &#x27;food&#x27; + (f.hot ? &#x27; hot&#x27; : &#x27;&#x27;);
+      b.dataset.id = f.id;
+      b.setAttribute(&#x27;aria-label&#x27;, &#x27;Feed the goose &#x27; + f.name + &#x27;. Liver plus &#x27; + f.fat + &#x27;, stomach plus &#x27; + f.bulk + &#x27;.&#x27;);
+      var plate = document.createElement(&#x27;span&#x27;);
+      plate.className = &#x27;plate&#x27;;
+      plate.appendChild(icon(f.id, &#x27;ic&#x27;));
+      if (f.hot) {
+        var st = document.createElementNS(NS, &#x27;svg&#x27;);
+        st.setAttribute(&#x27;class&#x27;, &#x27;steam&#x27;);
+        st.setAttribute(&#x27;viewBox&#x27;, &#x27;0 0 30 20&#x27;);
+        st.setAttribute(&#x27;aria-hidden&#x27;, &#x27;true&#x27;);
+        [&#x27;M9 18q-4-5 0-9t0-8&#x27;, &#x27;M21 18q-4-5 0-9t0-8&#x27;].forEach(function (d) {
+          var p = document.createElementNS(NS, &#x27;path&#x27;);
+          p.setAttribute(&#x27;d&#x27;, d);
+          st.appendChild(p);
+        });
+        plate.appendChild(st);
+      }
+      var nm = document.createElement(&#x27;span&#x27;);
+      nm.className = &#x27;nm&#x27;;
+      nm.textContent = f.name;
+      var stats = document.createElement(&#x27;span&#x27;);
+      stats.className = &#x27;st&#x27;;
+      stats.innerHTML = &#x27;&lt;span class=&quot;l&quot;&gt;Liver +&#x27; + f.fat + &#x27;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;Stomach +&#x27; + f.bulk + &#x27;&lt;/span&gt;&#x27;;
+      b.appendChild(plate); b.appendChild(nm); b.appendChild(stats);
+      b.addEventListener(&#x27;click&#x27;, function (ev) {
+        if (suppress) { suppress = false; return; }
+        var r = b.getBoundingClientRect();
+        feedAt(f, r.left + r.width / 2, r.top + r.height / 2);
+      });
+      b.addEventListener(&#x27;pointerenter&#x27;, function (ev) { if (ev.pointerType !== &#x27;touch&#x27; &amp;&amp; !drag) showPreview(f); });
+      b.addEventListener(&#x27;pointerleave&#x27;, function () { if (!drag) hidePreview(); });
+      b.addEventListener(&#x27;focus&#x27;, function () { showPreview(f); });
+      b.addEventListener(&#x27;blur&#x27;, function () { if (!drag) hidePreview(); });
+      el.appendChild(b);
     });
   }
 
   function setTrayDisabled(d) {
-    var buttons = document.querySelectorAll(&#x27;.food&#x27;);
-    for (var i = 0; i &lt; buttons.length; i++) buttons[i].disabled = d;
+    var bs = document.querySelectorAll(&#x27;.food&#x27;);
+    for (var i = 0; i &lt; bs.length; i++) bs[i].disabled = d;
   }
 
-  function chew() {
-    if (reduceMotion || !goose.animate) return;
-    var s = gooseScale();
-    goose.animate(
-      [
-        { transform: &#x27;scale(&#x27; + s + &#x27;)&#x27; },
-        { transform: &#x27;scale(&#x27; + (s * 1.08) + &#x27;) rotate(-4deg)&#x27; },
-        { transform: &#x27;scale(&#x27; + s + &#x27;)&#x27; }
-      ],
-      { duration: 350 }
-    );
+  /* preview on the meters */
+  function showPreview(f) {
+    if (S.over || S.done) return;
+    var e = effect(f);
+    var lp = $(&#x27;liverPre&#x27;), sp = $(&#x27;stomPre&#x27;);
+    var l0 = Math.min(100, S.liver / GOAL * 100), l1 = Math.min(100, (S.liver + e.fat) / GOAL * 100);
+    lp.style.left = l0 + &#x27;%&#x27;; lp.style.width = Math.max(0, l1 - l0) + &#x27;%&#x27;; lp.classList.add(&#x27;on&#x27;);
+    var s0 = S.stomach / MAX * 100, s1 = Math.min(100, (S.stomach + e.bulk) / MAX * 100);
+    sp.style.left = s0 + &#x27;%&#x27;; sp.style.width = Math.max(0, s1 - s0) + &#x27;%&#x27;;
+    var bad = S.stomach + e.bulk &gt; MAX;
+    sp.classList.toggle(&#x27;bad&#x27;, bad); sp.classList.add(&#x27;on&#x27;);
+    var txt = f.name + &#x27;: liver +&#x27; + e.fat + (e.note === &#x27;bored&#x27; ? &#x27; (bored of it)&#x27; : e.note === &#x27;combo&#x27; ? &#x27; (combo!)&#x27; : &#x27;&#x27;) + &#x27;, stomach +&#x27; + e.bulk + &#x27;.&#x27;;
+    $(&#x27;liverHint&#x27;).textContent = txt;
+    $(&#x27;stomHint&#x27;).textContent = bad ? &#x27;Too much! The goose could not take it.&#x27; : &#x27;Stomach after: &#x27; + (S.stomach + e.bulk) + &#x27; / &#x27; + MAX + &#x27;.&#x27;;
+    setOpen(true);
+  }
+  function hidePreview() {
+    $(&#x27;liverPre&#x27;).classList.remove(&#x27;on&#x27;);
+    $(&#x27;stomPre&#x27;).classList.remove(&#x27;on&#x27;);
+    $(&#x27;liverHint&#x27;).textContent = S.liver &gt;= GOAL ? &#x27;The liver is full.&#x27; : &#x27;Goal: &#x27; + GOAL + &#x27; liver points.&#x27;;
+    $(&#x27;stomHint&#x27;).textContent = &#x27;Past &#x27; + MAX + &#x27; and the goose gives up.&#x27;;
+    setOpen(false);
   }
 
+  function setOpen(b) { gooseSvg.setAttribute(&#x27;data-open&#x27;, b ? &#x27;1&#x27; : &#x27;&#x27;); }
+  function center(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+
+  /* flying food, pop-ups, crumbs */
+  function fly(f, x, y, cb) {
+    if (RM || !document.body.animate) { cb(); return; }
+    var m = center($(&#x27;mouth&#x27;));
+    var el = icon(f.id, &#x27;fly&#x27;);
+    el.style.left = (x - 28) + &#x27;px&#x27;; el.style.top = (y - 28) + &#x27;px&#x27;;
+    fx.appendChild(el);
+    var dx = m.x - x, dy = m.y - y;
+    var a = el.animate([
+      { transform: &#x27;translate(0,0) scale(1) rotate(0deg)&#x27;, opacity: 1 },
+      { transform: &#x27;translate(&#x27; + (dx * 0.5) + &#x27;px,&#x27; + (dy * 0.5 - 60) + &#x27;px) scale(1.15) rotate(-140deg)&#x27;, opacity: 1, offset: 0.5 },
+      { transform: &#x27;translate(&#x27; + dx + &#x27;px,&#x27; + dy + &#x27;px) scale(.2) rotate(-320deg)&#x27;, opacity: 0.9 }
+    ], { duration: 420, easing: &#x27;cubic-bezier(.4,.1,.6,1)&#x27; });
+    a.onfinish = function () { el.remove(); cb(); };
+  }
+
+  function pop(text, color, dy) {
+    if (RM || !document.body.animate) return;
+    var m = center($(&#x27;mouth&#x27;));
+    var el = document.createElement(&#x27;div&#x27;);
+    el.className = &#x27;pop&#x27;; el.textContent = text; el.style.color = color;
+    el.style.left = (m.x - 20) + &#x27;px&#x27;; el.style.top = (m.y - 12 + (dy || 0)) + &#x27;px&#x27;;
+    fx.appendChild(el);
+    var a = el.animate([
+      { transform: &#x27;translateY(0) scale(.7)&#x27;, opacity: 0 },
+      { transform: &#x27;translateY(-14px) scale(1.1)&#x27;, opacity: 1, offset: 0.25 },
+      { transform: &#x27;translateY(-48px) scale(1)&#x27;, opacity: 0 }
+    ], { duration: 950, easing: &#x27;ease-out&#x27; });
+    a.onfinish = function () { el.remove(); };
+  }
+
+  function crumbs(f) {
+    if (RM || !document.body.animate) return;
+    var m = center($(&#x27;mouth&#x27;));
+    var cols = { sushi: &#x27;#ff8a6b&#x27;, hamburg: &#x27;#a0522d&#x27;, noodles: &#x27;#f6d365&#x27;, pasta: &#x27;#f4cf5a&#x27;, pizza: &#x27;#f4c26a&#x27;, bento: &#x27;#fffdf6&#x27;, chicken: &#x27;#e19a3a&#x27;, donut: &#x27;#ff8fb1&#x27;, cake: &#x27;#ff8fb1&#x27;, icecream: &#x27;#ffb3c6&#x27;, salad: &#x27;#5fb548&#x27; };
+    for (var i = 0; i &lt; 7; i++) {
+      var c = document.createElement(&#x27;div&#x27;);
+      c.className = &#x27;crumb&#x27;;
+      c.style.background = cols[f.id] || &#x27;#e19a3a&#x27;;
+      c.style.left = (m.x - 3) + &#x27;px&#x27;; c.style.top = (m.y - 3) + &#x27;px&#x27;;
+      fx.appendChild(c);
+      var ang = Math.PI * (0.55 + Math.random() * 0.9), d = 24 + Math.random() * 30;
+      var a = c.animate([
+        { transform: &#x27;translate(0,0) scale(1)&#x27;, opacity: 1 },
+        { transform: &#x27;translate(&#x27; + (Math.cos(ang) * d) + &#x27;px,&#x27; + (-Math.sin(ang) * d + 30) + &#x27;px) scale(.3)&#x27;, opacity: 0 }
+      ], { duration: 550 + Math.random() * 250, easing: &#x27;ease-out&#x27; });
+      a.onfinish = (function (n) { return function () { n.remove(); }; })(c);
+    }
+  }
+
+  function chomp() {
+    if (RM || !jaw.animate) return;
+    jaw.animate([{ transform: &#x27;rotate(-22deg)&#x27; }, { transform: &#x27;rotate(0deg)&#x27; }], { duration: 120, iterations: 6, direction: &#x27;alternate&#x27; });
+    if (gooseG.animate) gooseG.animate([{ transform: &#x27;scale(1)&#x27; }, { transform: &#x27;scale(1.05,.96)&#x27; }, { transform: &#x27;scale(1)&#x27; }], { duration: 300 });
+  }
+
+  /* feeding */
+  function feedAt(f, x, y) {
+    if (S.over || S.done) return;
+    var g = gen;
+    S.pending++; setOpen(true);
+    fly(f, x, y, function () {
+      if (g !== gen) return;
+      S.pending--; setOpen(false);
+      land(f);
+    });
+  }
+
+  function setFaceTemp(face, ms) {
+    gooseSvg.setAttribute(&#x27;data-face&#x27;, face);
+    clearTimeout(faceTimer);
+    faceTimer = setTimeout(update, ms);
+  }
+
+  function land(f) {
+    if (S.over || S.done) return;
+    var e = effect(f);
+    if (S.stomach + e.bulk &gt; MAX) {
+      S.over = true; S.stomach = MAX; S.last = f.id;
+      setTrayDisabled(true);
+      hidePreviewQuiet();
+      update();
+      showOver(f);
+      return;
+    }
+    S.liver += e.fat; S.stomach += e.bulk;
+    S.combo = e.combo; S.last = f.id;
+    if (e.note === &#x27;combo&#x27;) S.bonus++;
+    S.kinds[f.id] = (S.kinds[f.id] || 0) + 1;
+    S.log.unshift({ f: f, fat: e.fat, bulk: e.bulk, note: e.note });
+    chomp(); crumbs(f);
+    pop(&#x27;+&#x27; + e.fat + &#x27; liver&#x27;, &#x27;#b45309&#x27;, 0);
+    pop(&#x27;+&#x27; + e.bulk + &#x27; stomach&#x27;, &#x27;#a16207&#x27;, 24);
+    if (e.note === &#x27;combo&#x27;) pop(&#x27;Combo x&#x27; + e.combo + &#x27;!&#x27;, &#x27;#15803d&#x27;, -26);
+    if (e.note === &#x27;bored&#x27;) pop(&#x27;Bored of it...&#x27;, &#x27;#6b5e4b&#x27;, -26);
+    update();
+    if (S.stomach &lt; 80 &amp;&amp; S.liver &lt; GOAL) setFaceTemp(&#x27;chew&#x27;, 650);
+    if (!RM &amp;&amp; gooseG.animate &amp;&amp; !gooseG.classList.contains(&#x27;strain&#x27;)) { gooseG.classList.remove(&#x27;happy&#x27;); void gooseG.offsetWidth; gooseG.classList.add(&#x27;happy&#x27;); }
+    hidePreview();
+  }
+  function hidePreviewQuiet() { $(&#x27;liverPre&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;stomPre&#x27;).classList.remove(&#x27;on&#x27;); }
+
+  /* drawing the state */
   function moodText() {
-    if (over) return &#x27;The goose has had enough.&#x27;;
-    if (done) return &#x27;Foie gras is ready.&#x27;;
-    if (fed === 0) return &#x27;The goose is hungry.&#x27;;
-    if (fed &lt; 20) return &#x27;Nice snack. Keep going.&#x27;;
-    if (fed &lt; LIVER_GOAL) return &#x27;The goose is looking round. The liver is growing.&#x27;;
-    if (fed &lt; 80) return &#x27;The liver is full. You can serve it now.&#x27;;
-    return &#x27;The goose is struggling. One more food could be too many.&#x27;;
+    if (S.over) return &#x27;The goose has had enough.&#x27;;
+    if (S.done) return &#x27;Foie gras is ready.&#x27;;
+    if (S.stomach &gt;= 88) return &#x27;The goose is struggling. One more bite could be too many.&#x27;;
+    if (S.liver &gt;= GOAL) return &#x27;The liver is full. Serve it now, or risk it.&#x27;;
+    if (S.stomach &gt;= 80) return &#x27;The goose is sweating. The stomach is almost full.&#x27;;
+    if (S.last &amp;&amp; S.combo === 0 &amp;&amp; S.log.length) return &#x27;Same food again? The goose is bored.&#x27;;
+    if (S.combo &gt;= 3) return &#x27;Great mix! The goose loves the variety.&#x27;;
+    if (S.log.length === 0) return &#x27;The goose is hungry.&#x27;;
+    if (S.liver &lt; 20) return &#x27;Nice snack. Keep going.&#x27;;
+    if (S.liver &lt; 50) return &#x27;The goose is looking round. The liver is growing.&#x27;;
+    return &#x27;Almost there. Watch the stomach.&#x27;;
   }
 
   function update() {
-    var liver = Math.min(100, Math.round(fed / LIVER_GOAL * 100));
-    var stomach = Math.min(100, Math.round(fed / STOMACH_MAX * 100));
-
-    $(&#x27;liverFill&#x27;).style.width = liver + &#x27;%&#x27;;
-    $(&#x27;liverTxt&#x27;).textContent = liver + &#x27;%&#x27;;
-    $(&#x27;liverBar&#x27;).setAttribute(&#x27;aria-valuenow&#x27;, String(liver));
-
-    $(&#x27;stomachFill&#x27;).style.width = stomach + &#x27;%&#x27;;
-    $(&#x27;stomachFill&#x27;).style.background = fed &gt;= 80 ? &#x27;var(--danger)&#x27; : &#x27;&#x27;;
-    $(&#x27;stomachTxt&#x27;).textContent = fed + &#x27; / &#x27; + STOMACH_MAX;
-    $(&#x27;stomachBar&#x27;).setAttribute(&#x27;aria-valuenow&#x27;, String(stomach));
-
-    goose.style.transform = &#x27;scale(&#x27; + gooseScale() + &#x27;)&#x27;;
+    var lp = Math.min(100, Math.round(S.liver / GOAL * 100));
+    var sp = Math.min(100, Math.round(S.stomach / MAX * 100));
+    var ready = S.liver &gt;= GOAL &amp;&amp; !S.over &amp;&amp; !S.done;
+    $(&#x27;liverFill&#x27;).style.width = lp + &#x27;%&#x27;;
+    $(&#x27;liverTxt&#x27;).textContent = Math.min(S.liver, GOAL) + &#x27; / &#x27; + GOAL + (S.liver &gt; GOAL ? &#x27; (+&#x27; + (S.liver - GOAL) + &#x27;)&#x27; : &#x27;&#x27;);
+    $(&#x27;liverBar&#x27;).setAttribute(&#x27;aria-valuenow&#x27;, String(lp));
+    $(&#x27;liverFat&#x27;).style.transform = &#x27;scaleY(&#x27; + (lp / 100) + &#x27;)&#x27;;
+    $(&#x27;liverMeter&#x27;).classList.toggle(&#x27;ready&#x27;, ready || S.done);
+    $(&#x27;stomFill&#x27;).style.width = sp + &#x27;%&#x27;;
+    $(&#x27;stomFill&#x27;).classList.toggle(&#x27;hot&#x27;, S.stomach &gt;= 80);
+    $(&#x27;stomTxt&#x27;).textContent = S.stomach + &#x27; / &#x27; + MAX;
+    $(&#x27;stomBar&#x27;).setAttribute(&#x27;aria-valuenow&#x27;, String(sp));
+    bodyG.style.transform = &#x27;scale(&#x27; + (1 + S.stomach / MAX * 0.32) + &#x27;,&#x27; + (1 + S.stomach / MAX * 0.2) + &#x27;)&#x27;;
+    var face = S.over ? &#x27;over&#x27; : S.stomach &gt;= 80 ? &#x27;strain&#x27; : (S.liver &gt;= GOAL || S.done) ? &#x27;full&#x27; : &#x27;hungry&#x27;;
+    gooseSvg.setAttribute(&#x27;data-face&#x27;, face);
+    gooseG.classList.toggle(&#x27;strain&#x27;, face === &#x27;strain&#x27; &amp;&amp; !S.over);
     $(&#x27;mood&#x27;).textContent = moodText();
-
+    $(&#x27;finish&#x27;).disabled = !ready || S.pending &gt; 0;
+    var cb = $(&#x27;combo&#x27;);
+    if (S.combo &gt;= 2 &amp;&amp; !S.over &amp;&amp; !S.done) { cb.textContent = &#x27;Combo x&#x27; + S.combo; cb.classList.add(&#x27;on&#x27;); }
+    else cb.classList.remove(&#x27;on&#x27;);
     var logEl = $(&#x27;log&#x27;);
     logEl.innerHTML = &#x27;&#x27;;
-    log.forEach(function (f) {
+    S.log.forEach(function (it) {
       var li = document.createElement(&#x27;li&#x27;);
-      li.textContent = f.emo + &#x27; &#x27; + f.name + &#x27; (+&#x27; + f.pts + &#x27;)&#x27;;
+      li.appendChild(icon(it.f.id));
+      var t = document.createElement(&#x27;span&#x27;);
+      t.textContent = it.f.name;
+      var em = document.createElement(&#x27;em&#x27;);
+      em.textContent = &#x27;liver +&#x27; + it.fat + &#x27;, stomach +&#x27; + it.bulk + (it.note === &#x27;combo&#x27; ? &#x27; (combo)&#x27; : it.note === &#x27;bored&#x27; ? &#x27; (bored)&#x27; : &#x27;&#x27;);
+      li.appendChild(t); li.appendChild(em);
       logEl.appendChild(li);
     });
   }
 
-  function feed(f) {
-    if (over || done) return;
-    if (fed + f.pts &gt; STOMACH_MAX) {
-      over = true;
-      setTrayDisabled(true);
-      $(&#x27;result&#x27;).textContent = &#x27;Game over. The goose is too full and cannot take any more. Start over and try to stop near the goal.&#x27;;
-      update();
-      return;
-    }
-    fed += f.pts;
-    log.push(f);
-    update();
-    chew();
+  /* results */
+  function collage() {
+    var box = document.createElement(&#x27;div&#x27;);
+    box.className = &#x27;collage&#x27;;
+    Object.keys(S.kinds).forEach(function (id) {
+      var d = document.createElement(&#x27;div&#x27;);
+      d.className = &#x27;it&#x27;; d.title = BY_ID[id].name + &#x27; x&#x27; + S.kinds[id];
+      d.appendChild(icon(id));
+      var b = document.createElement(&#x27;b&#x27;); b.textContent = &#x27;x&#x27; + S.kinds[id];
+      d.appendChild(b);
+      box.appendChild(d);
+    });
+    return box;
   }
 
-  $(&#x27;finish&#x27;).addEventListener(&#x27;click&#x27;, function () {
-    if (over || done) return;
-    if (fed &lt; LIVER_GOAL) {
-      $(&#x27;result&#x27;).textContent = &#x27;Not ready yet. The liver is at &#x27; + Math.round(fed / LIVER_GOAL * 100) + &#x27;%. Feed more.&#x27;;
-      return;
+  function showResult(cls, letter, title, lines, shareText) {
+    var r = $(&#x27;result&#x27;);
+    r.innerHTML = &#x27;&#x27;;
+    var card = document.createElement(&#x27;div&#x27;);
+    card.className = &#x27;res&#x27;;
+    var st = document.createElement(&#x27;div&#x27;);
+    st.className = &#x27;stamp &#x27; + cls; st.textContent = letter; st.setAttribute(&#x27;aria-hidden&#x27;, &#x27;true&#x27;);
+    var h = document.createElement(&#x27;h3&#x27;);
+    h.tabIndex = -1; h.textContent = title;
+    card.appendChild(st); card.appendChild(h);
+    lines.forEach(function (l) { var p = document.createElement(&#x27;p&#x27;); p.textContent = l; card.appendChild(p); });
+    card.appendChild(collage());
+    var row = document.createElement(&#x27;div&#x27;); row.className = &#x27;row&#x27;;
+    if (shareText) {
+      var cp = document.createElement(&#x27;button&#x27;);
+      cp.type = &#x27;button&#x27;; cp.className = &#x27;btn&#x27;; cp.textContent = &#x27;Copy my result&#x27;;
+      cp.addEventListener(&#x27;click&#x27;, function () { copyText(shareText, card, cp); });
+      row.appendChild(cp);
     }
-    done = true;
-    setTrayDisabled(true);
-    var extra = fed - LIVER_GOAL;
-    $(&#x27;result&#x27;).textContent = &#x27;Foie gras made! You fed &#x27; + log.length + &#x27; items for &#x27; + fed + &#x27; points. The goal was &#x27; + LIVER_GOAL + &#x27;. The extra &#x27; + extra + &#x27; points were food the goose did not need.&#x27;;
-    update();
-  });
+    var again = document.createElement(&#x27;button&#x27;);
+    again.type = &#x27;button&#x27;; again.className = &#x27;btn go&#x27;; again.textContent = &#x27;Play again&#x27;;
+    again.addEventListener(&#x27;click&#x27;, reset);
+    row.appendChild(again);
+    card.appendChild(row);
+    r.appendChild(card);
+    h.focus({ preventScroll: true });
+    if (card.scrollIntoView) card.scrollIntoView({ block: &#x27;nearest&#x27;, behavior: RM ? &#x27;auto&#x27; : &#x27;smooth&#x27; });
+  }
 
-  $(&#x27;reset&#x27;).addEventListener(&#x27;click&#x27;, function () {
-    fed = 0;
-    log = [];
-    over = false;
-    done = false;
+  function copyText(text, card, btn) {
+    function fallback() {
+      var ta = card.querySelector(&#x27;textarea&#x27;);
+      if (!ta) { ta = document.createElement(&#x27;textarea&#x27;); ta.rows = 2; ta.readOnly = true; card.appendChild(ta); }
+      ta.value = text; ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand(&#x27;copy&#x27;); } catch (e) {}
+      btn.textContent = ok ? &#x27;Copied!&#x27; : &#x27;Select the text and copy it&#x27;;
+    }
+    try {
+      if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { btn.textContent = &#x27;Copied!&#x27;; }, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  function finish() {
+    if (S.over || S.done || S.pending) return;
+    if (S.liver &lt; GOAL) { $(&#x27;mood&#x27;).textContent = &#x27;Not ready yet. The liver is at &#x27; + Math.round(S.liver / GOAL * 100) + &#x27;%. Feed more.&#x27;; return; }
+    S.done = true;
+    setTrayDisabled(true); hidePreviewQuiet();
+    var extra = S.liver - GOAL, kinds = Object.keys(S.kinds).length;
+    var score = Math.max(0, 1000 - extra * 30 + S.bonus * 20 + kinds * 15);
+    var grade = extra &lt;= 3 ? &#x27;A&#x27; : extra &lt;= 10 ? &#x27;B&#x27; : &#x27;C&#x27;;
+    var isBest = score &gt; best; if (isBest) best = score;
+    update();
+    var n = S.log.length;
+    var msg = grade === &#x27;A&#x27; ? &#x27;Perfect timing. You stopped right at the goal.&#x27; : grade === &#x27;B&#x27; ? &#x27;Good, but the goose ate a little too much.&#x27; : &#x27;Done, but the goose was fed far more than it needed.&#x27;;
+    var lines = [
+      msg,
+      &#x27;Score: &#x27; + score + (isBest &amp;&amp; score &gt; 0 ? &#x27; (best this visit)&#x27; : &#x27;&#x27;) + &#x27;. Best this visit: &#x27; + best + &#x27;.&#x27;,
+      &#x27;You fed &#x27; + n + &#x27; items (&#x27; + kinds + &#x27; kinds, &#x27; + S.bonus + &#x27; combo bonuses). Stomach ended at &#x27; + S.stomach + &#x27; / &#x27; + MAX + &#x27;.&#x27;,
+      extra ? &#x27;The goal was &#x27; + GOAL + &#x27;. The extra &#x27; + extra + &#x27; liver points were food the goose did not need.&#x27; : &#x27;No extra food at all. Not one bite was wasted.&#x27;
+    ];
+    var share = &#x27;Goose Feast: Fill the Liver. Grade &#x27; + grade + &#x27;, &#x27; + score + &#x27; points. &#x27; + n + &#x27; items, stomach &#x27; + S.stomach + &#x27;/&#x27; + MAX + &#x27;.&#x27;;
+    showResult(grade, grade, &#x27;Foie gras made!&#x27;, lines, share);
+    if (!RM &amp;&amp; gooseG.animate) gooseG.animate([{ transform: &#x27;translateY(0)&#x27; }, { transform: &#x27;translateY(-14px) rotate(-3deg)&#x27; }, { transform: &#x27;translateY(0)&#x27; }], { duration: 600, iterations: 2 });
+  }
+
+  function showOver(f) {
+    var lines = [
+      &#x27;The goose cannot take any more &#x27; + f.name.toLowerCase() + &#x27;. Try to stop near the goal, and pick foods with a lot of liver and little stomach.&#x27;,
+      &#x27;You fed &#x27; + S.log.length + &#x27; items. The liver reached &#x27; + Math.min(S.liver, GOAL) + &#x27; of &#x27; + GOAL + &#x27;.&#x27;
+    ];
+    showResult(&#x27;X&#x27;, &#x27;!&#x27;, &#x27;Game over&#x27;, lines, null);
+  }
+
+  function reset() {
+    gen++;
+    S = fresh();
+    $(&#x27;result&#x27;).innerHTML = &#x27;&#x27;;
     setTrayDisabled(false);
-    $(&#x27;result&#x27;).textContent = &#x27;&#x27;;
+    hidePreviewQuiet();
+    $(&#x27;liverHint&#x27;).textContent = &#x27;Goal: &#x27; + GOAL + &#x27; liver points.&#x27;;
+    $(&#x27;stomHint&#x27;).textContent = &#x27;Past &#x27; + MAX + &#x27; and the goose gives up.&#x27;;
+    setOpen(false);
     update();
-  });
+  }
 
+  /* dragging with a mouse or pen (touch uses taps) */
+  function nearGoose(x, y) {
+    var r = gooseSvg.getBoundingClientRect(), m = center($(&#x27;mouth&#x27;));
+    var inside = x &gt; r.left - 16 &amp;&amp; x &lt; r.right + 16 &amp;&amp; y &gt; r.top - 16 &amp;&amp; y &lt; r.bottom + 16;
+    return inside || Math.hypot(x - m.x, y - m.y) &lt; 120;
+  }
+  $(&#x27;foods&#x27;).addEventListener(&#x27;pointerdown&#x27;, function (ev) {
+    if (ev.pointerType === &#x27;touch&#x27; || ev.button !== 0) return;
+    var b = ev.target.closest ? ev.target.closest(&#x27;.food&#x27;) : null;
+    if (!b || b.disabled) return;
+    drag = { f: BY_ID[b.dataset.id], x0: ev.clientX, y0: ev.clientY, on: false, ghost: null };
+  });
+  document.addEventListener(&#x27;pointermove&#x27;, function (ev) {
+    if (!drag) return;
+    if (!drag.on) {
+      if (Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) &lt; 7) return;
+      drag.on = true;
+      drag.ghost = icon(drag.f.id, &#x27;ghost&#x27;);
+      fx.appendChild(drag.ghost);
+      document.body.classList.add(&#x27;dragging&#x27;);
+      showPreview(drag.f);
+    }
+    drag.ghost.style.transform = &#x27;translate(&#x27; + (ev.clientX - 28) + &#x27;px,&#x27; + (ev.clientY - 28) + &#x27;px) rotate(-8deg) scale(1.12)&#x27;;
+    setOpen(nearGoose(ev.clientX, ev.clientY));
+  });
+  function endDrag(ev) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (!d.on) return;
+    suppress = true; setTimeout(function () { suppress = false; }, 0);
+    if (d.ghost) d.ghost.remove();
+    document.body.classList.remove(&#x27;dragging&#x27;);
+    hidePreview();
+    if (ev.type === &#x27;pointerup&#x27; &amp;&amp; nearGoose(ev.clientX, ev.clientY)) feedAt(d.f, ev.clientX, ev.clientY);
+  }
+  document.addEventListener(&#x27;pointerup&#x27;, endDrag);
+  document.addEventListener(&#x27;pointercancel&#x27;, endDrag);
+
+  $(&#x27;finish&#x27;).addEventListener(&#x27;click&#x27;, finish);
+  $(&#x27;reset&#x27;).addEventListener(&#x27;click&#x27;, reset);
+
+  S = fresh();
   buildTray();
   update();
 })();
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;"></iframe></div>
-<div class="howto"><h2>How to use</h2><ol><li>Tap or press a food on the tray to feed the goose.</li><li>Watch the liver meter fill and the stomach meter rise.</li><li>When the liver is full, press Finish to serve it.</li><li>If the stomach goes past 100 points, the game is over.</li></ol></div>
+&lt;/html&gt;
+"></iframe></div>
+<div class="howto"><h2>How to use</h2><ol><li>Drag a food to the goose&#x27;s beak with a mouse, or just tap it, to feed the goose.</li><li>Each food adds some liver fat and some stomach fullness. Hover or focus a food to preview it on the meters.</li><li>Mix different foods for combo bonuses. The same food twice in a row adds less fat.</li><li>When the liver is full, press Finish to serve it. Try to stop right at the goal for a top grade.</li><li>If the stomach goes past 100 points, the game is over.</li></ol></div>
 <style>.comments .giscus,.comments .giscus-frame{width:100%;max-width:none}.comments .giscus-frame{border:0;color-scheme:light dark;min-height:150px}</style><section class="comments" id="comments"><h2>Comments &amp; reactions</h2><p class="lead">Spotted a mistake, or know a better example? Leave a comment or a reaction. Sign-in with GitHub is required; comments are public.</p><script src="https://giscus.app/client.js" data-repo="Allo6600/Infolocacion" data-repo-id="R_kgDOVwc7rg" data-category="Announcements" data-category-id="DIC_kwDOVwc7rs4DLUXT" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></main>
 <footer><p>This small interactive page was built by AI from a one-line idea: "ガチョウに餌を上げるゲームとかいいんじゃない？ 現代人の飽食を「フォアグラってる」飽食を比喩して。 実際にどれだけ食べさせたらそうなるのかをガチョウのフォアグラを作るうえで必要な餌の量を参考に、すしやはんバーグや麺などの有名な食事をgraphicして、ガチョウもgraphicして、その肝臓メーターを作ってフォアグラ生産するゲームとか。".
 It runs in a sealed frame with no network access and stores nothing.</p>
