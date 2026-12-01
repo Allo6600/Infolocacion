@@ -702,7 +702,10 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
 
   /* &quot;What would this be for a human?&quot; (rough estimates) */
-  var DAY_KCAL = 14000, MEAL_KCAL = 4500, NORMAL_KCAL = 2200;
+  var DAY_KCAL = 17000, MEAL_KCAL = 5500, NORMAL_KCAL = 2200, COURSE_DAYS = 21;
+  var COURSE_KCAL = DAY_KCAL * COURSE_DAYS;      /* about 357,000 kcal at human scale */
+  var COURSE_MEALS = 63;                          /* about 3 meals a day for 3 weeks */
+  function courseShare() { return Math.min(1, S.liver / GOAL); }
   function humanBlock() {
     var kc = humanKcal(), n = S.log.length;
     var box = document.createElement(&#x27;div&#x27;);
@@ -710,28 +713,30 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     var h = document.createElement(&#x27;h4&#x27;);
     h.textContent = &#x27;In human terms (rough estimates)&#x27;;
     box.appendChild(h);
-    function line(t) { var p = document.createElement(&#x27;p&#x27;); p.textContent = t; box.appendChild(p); }
-    line(&#x27;Your goose ate &#x27; + n + &#x27; meals, about &#x27; + fmt(kc) + &#x27; kcal at human size&#x27; + (n ? &#x27; (about &#x27; + fmt(kc / n) + &#x27; kcal each).&#x27; : &#x27;.&#x27;));
-    var pct = Math.round(kc / DAY_KCAL * 100);
-    line(&#x27;On a real farm, force-feeding runs about 2 to 3 times a day for around 3 weeks. Scaled to a 65 kg person, that is roughly &#x27; + fmt(DAY_KCAL) + &#x27; kcal a day (3 meals of about &#x27; + fmt(MEAL_KCAL) + &#x27; kcal). A normal day is about &#x27; + fmt(NORMAL_KCAL) + &#x27; kcal.&#x27;);
+    function line(t) { var p = document.createElement(&#x27;p&#x27;); p.textContent = t; box.appendChild(p); return p; }
+    line(&#x27;Real farms force-feed a goose 2 to 4 times a day for about 3 weeks (roughly 60 meals). It gets 17 to 20 kg of corn in total.&#x27;);
+    line(&#x27;At human scale (65 kg, scaled by body weight to the power 0.75) that is about &#x27; + fmt(DAY_KCAL) + &#x27; kcal a day. One meal is about &#x27; + fmt(MEAL_KCAL) + &#x27; kcal. A normal day is about &#x27; + fmt(NORMAL_KCAL) + &#x27; kcal, so this is &#x27; + (DAY_KCAL / NORMAL_KCAL).toFixed(1) + &#x27; times a normal diet, for 3 weeks.&#x27;);
+    var meals = Math.round(courseShare() * COURSE_MEALS);
+    line(&#x27;This game squeezes the whole 3 weeks into a few taps. Your &#x27; + n + &#x27; taps stand for about &#x27; + meals + &#x27; real meals, or about &#x27; + fmt(courseShare() * COURSE_KCAL) + &#x27; kcal at human scale.&#x27;);
+    line(&#x27;The plates you fed add up to about &#x27; + fmt(kc) + &#x27; kcal. One real meal is &#x27; + fmt(MEAL_KCAL) + &#x27; kcal:&#x27;);
     var bar = document.createElement(&#x27;div&#x27;);
     bar.className = &#x27;meter2&#x27;;
     var fill = document.createElement(&#x27;i&#x27;);
-    fill.style.width = Math.min(100, pct) + &#x27;%&#x27;;
+    fill.style.width = Math.min(100, kc / MEAL_KCAL * 100) + &#x27;%&#x27;;
     bar.appendChild(fill);
     box.appendChild(bar);
-    line(&#x27;Your run equals &#x27; + pct + &#x27;% of one such day, or &#x27; + (kc / NORMAL_KCAL).toFixed(1) + &#x27; normal days of food. This game squeezes about 3 weeks into a few taps.&#x27;);
+    line(&#x27;The finished liver weighs about 700 to 900 g. As foie gras that is only about 3,700 to 4,400 kcal (460 to 550 kcal per 100 g), roughly 5 to 7% of the energy in the food it ate.&#x27;);
     var note = document.createElement(&#x27;p&#x27;);
     note.className = &#x27;note&#x27;;
-    note.textContent = &#x27;Based on about 17 to 20 kg of corn per goose (FAO), scaled by body weight. Rough numbers only, not medical or farming advice.&#x27;;
+    note.textContent = &#x27;Sources: FAO (17 to 20 kg of corn, 18 to 21 days), farm studies (liver 700 to 960 g), USDA-style data (foie gras 462 kcal and corn 365 kcal per 100 g). The human scaling is an assumption of this page; scaling by weight alone would give about twice as much. Not medical or farming advice.&#x27;;
     box.appendChild(note);
     return box;
   }
 
   var DISHES = {
-    A: { id: &#x27;rossini&#x27;, name: &#x27;Tournedos Rossini&#x27;, text: &#x27;A steak topped with seared foie gras and truffle. About 450 kcal per 100 g of foie gras.&#x27; },
-    B: { id: &#x27;fig&#x27;, name: &#x27;Seared foie gras with fig&#x27;, text: &#x27;Foie gras on warm brioche with fig. About 450 kcal per 100 g of foie gras.&#x27; },
-    C: { id: &#x27;terrine&#x27;, name: &#x27;Foie gras terrine with toast&#x27;, text: &#x27;A cold slice of foie gras with toast and pickles. About 450 kcal per 100 g of foie gras.&#x27; }
+    A: { id: &#x27;rossini&#x27;, name: &#x27;Tournedos Rossini&#x27;, text: &#x27;A steak topped with seared foie gras and truffle. Foie gras has about 460 to 550 kcal per 100 g.&#x27; },
+    B: { id: &#x27;fig&#x27;, name: &#x27;Seared foie gras with fig&#x27;, text: &#x27;Foie gras on warm brioche with fig. Foie gras has about 460 to 550 kcal per 100 g.&#x27; },
+    C: { id: &#x27;terrine&#x27;, name: &#x27;Foie gras terrine with toast&#x27;, text: &#x27;A cold slice of foie gras with toast and pickles. Foie gras has about 460 to 550 kcal per 100 g.&#x27; }
   };
   function dishFigure(grade) {
     var d = DISHES[grade] || DISHES.C;
@@ -812,7 +817,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       &#x27;You fed &#x27; + n + &#x27; items (&#x27; + kinds + &#x27; kinds, &#x27; + S.bonus + &#x27; combo bonuses). Stomach ended at &#x27; + S.stomach + &#x27; / &#x27; + MAX + &#x27;.&#x27;,
       extra ? &#x27;The goal was &#x27; + GOAL + &#x27;. The extra &#x27; + extra + &#x27; liver points were food the goose did not need.&#x27; : &#x27;No extra food at all. Not one bite was wasted.&#x27;
     ];
-    var share = &#x27;Goose Feast: Fill the Liver. Grade &#x27; + grade + &#x27;, &#x27; + score + &#x27; points. &#x27; + n + &#x27; meals, about &#x27; + fmt(humanKcal()) + &#x27; kcal at human size (&#x27; + Math.round(humanKcal() / DAY_KCAL * 100) + &#x27;% of one real force-feeding day). Served: &#x27; + (DISHES[grade] || DISHES.C).name + &#x27;.&#x27;;
+    var share = &#x27;Goose Feast: Fill the Liver. Grade &#x27; + grade + &#x27;, &#x27; + score + &#x27; points. &#x27; + n + &#x27; taps, about &#x27; + fmt(humanKcal()) + &#x27; kcal of plates. In human terms a real 3-week course is about &#x27; + fmt(COURSE_KCAL) + &#x27; kcal (rough estimate). Served: &#x27; + (DISHES[grade] || DISHES.C).name + &#x27;.&#x27;;
     showResult(grade, grade, &#x27;Foie gras made!&#x27;, lines, share, [dishFigure(grade), humanBlock()]);
     if (!RM &amp;&amp; gooseG.animate) gooseG.animate([{ transform: &#x27;translateY(0)&#x27; }, { transform: &#x27;translateY(-14px) rotate(-3deg)&#x27; }, { transform: &#x27;translateY(0)&#x27; }], { duration: 600, iterations: 2 });
   }
@@ -825,7 +830,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     var hb = document.createElement(&#x27;div&#x27;);
     hb.className = &#x27;human&#x27;;
     var hp = document.createElement(&#x27;p&#x27;);
-    hp.textContent = &#x27;It still ate about &#x27; + fmt(humanKcal()) + &#x27; kcal at human size in &#x27; + S.log.length + &#x27; meals, about &#x27; + Math.round(humanKcal() / DAY_KCAL * 100) + &#x27;% of one real force-feeding day (rough estimate).&#x27;;
+    hp.textContent = &#x27;It still ate about &#x27; + fmt(humanKcal()) + &#x27; kcal of plates in &#x27; + S.log.length + &#x27; taps. That stands for about &#x27; + Math.round(courseShare() * 100) + &#x27;% of a real 3-week force-feeding course (about &#x27; + fmt(COURSE_KCAL) + &#x27; kcal at human scale, a rough estimate).&#x27;;
     hb.appendChild(hp);
     showResult(&#x27;X&#x27;, &#x27;!&#x27;, &#x27;Game over&#x27;, lines, null, [hb]);
   }
