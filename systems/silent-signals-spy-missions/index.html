@@ -33,7 +33,7 @@ h3{font-size:17px;line-height:1.4;margin:0}.card p{margin:4px 0 0;font-size:14px
 .howto{max-width:46em}.howto ol{padding-left:1.3em}
 </style></head><body>
 <header><div class="meta"><a href="../../">Infolocacion</a> › Systems</div>
-<h1>Silent Signals: Spy Mission Quiz</h1><p class="tagline lead">Send and read silent signals under pressure: in a bar, at a door, or at home with a sore throat.</p><p class="lead">You cannot speak, so you must get your message across with your hands and eyes. Play 21 illustrated missions. Beat the clock, avoid being noticed, and learn that the same signal can mean different things in different places. The last missions use real ASL and JSL signs.</p></header>
+<h1>Silent Signals: Spy Mission Quiz</h1><p class="tagline lead">Send and read silent signals under pressure: in a bar, at a door, or at home with a sore throat.</p><p class="lead">You cannot speak, so you must get your message across with your hands and eyes. Play 21 missions right inside the pictures: act out signals with your character, tap people and things, and watch them react. Beat the clock, avoid being noticed, and learn that the same signal can mean different things in different places. The last missions use real ASL and JSL signs.</p></header>
 <main><div class="stage"><iframe id="stage" title="Silent Signals: Spy Mission Quiz" sandbox="allow-scripts" referrerpolicy="no-referrer"
  srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -119,6 +119,75 @@ button.sm{padding:4px 10px;font-size:.85rem}
 @keyframes blink{50%{opacity:.4}}
 .warnb{animation:blink .8s infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stg{position:relative;container-type:inline-size;border-radius:12px;overflow:hidden;margin:8px 0;background:#222;user-select:none;-webkit-user-select:none}
+.stg .scene{border-radius:0}
+.thumb{width:130px;flex:none}.thumb .scene{border-radius:8px}
+.hdr{margin-bottom:0}
+.stg button{font-family:inherit}
+/* hand tray: sits on the floor / table / counter of the picture */
+.tray{position:absolute;left:0;right:0;bottom:0;height:28.18%;display:flex;gap:1.4cqw;padding:1cqw 1.6cqw 0;overflow-x:auto;scrollbar-width:thin;background:rgba(0,0,0,.3);align-items:stretch}
+.tb{flex:0 0 auto;height:calc(100% - 9px);min-height:44px;aspect-ratio:1/1;padding:0;border:2px solid rgba(255,255,255,.4);border-radius:2.4cqw;background:rgba(255,255,255,.14);cursor:pointer}
+.tb .sc{width:100%;max-width:none;height:100%;border-radius:2cqw;background:#e6eaf2}
+.tb.sel{border-color:#ffe27a;box-shadow:0 0 0 .7cqw #ffe27a}
+.tb.bad{opacity:.35}
+/* things in the picture you can tap */
+.hs{position:absolute;width:max(40px,calc(var(--r)*2/320*100cqw));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed #ffe27a;background:rgba(255,226,122,.18);padding:0;cursor:pointer;animation:ring 1.6s ease-in-out infinite}
+.hs.on{background:rgba(255,226,122,.55);border-style:solid}
+.hs:hover,.hs:focus-visible{background:rgba(255,226,122,.45);outline:none}
+@keyframes ring{50%{box-shadow:0 0 0 1.2cqw rgba(255,226,122,.3)}}
+.npc-hit{position:absolute;background:transparent;border:2px dashed transparent;border-radius:12px;padding:0;color:#fff;cursor:default}
+.npc-hit:not(:disabled){border-color:#fff;cursor:pointer;animation:ring 1.2s ease-in-out infinite;background:rgba(255,255,255,.08)}
+.npc-hit span{position:absolute;left:50%;top:0;transform:translate(-50%,-100%);background:var(--ac);color:#fff;padding:2px 9px;border-radius:99px;white-space:nowrap;font-weight:700;font-size:max(11px,2.5cqw)}
+.npc-hit:disabled{opacity:1}
+.npc-hit span:empty{display:none}
+/* what you are signalling, as a thought bubble over your head */
+.chain{position:absolute;right:2cqw;bottom:30.5%;display:flex;justify-content:flex-end;align-items:center;gap:.8cqw;background:#fff;color:#222;padding:1cqw 1.4cqw;border-radius:3cqw;box-shadow:0 2px 6px rgba(0,0,0,.45);max-width:70%;flex-wrap:wrap}
+.chain i{font-style:normal;color:#888}
+.cc{width:max(36px,9cqw);padding:0;border:1px solid #bbb;position:relative;border-radius:1.6cqw;background:#e6eaf2;cursor:pointer}
+.cc .sc{border-radius:1.4cqw;max-width:none}
+.cc.nope{opacity:.6}
+.bd{position:absolute;right:-4px;top:-7px;font-size:max(11px,2.4cqw);background:#111;color:#fff;border-radius:99px;padding:0 5px;line-height:1.35;font-weight:700}
+/* a comic-style close-up of the hand */
+.inset{position:absolute;left:2cqw;top:2cqw;width:26cqw;aspect-ratio:1;border-radius:50%;overflow:hidden;border:.8cqw solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.55);background:#e6eaf2}
+.inset .sc.big{max-width:none;width:100%;height:100%;border-radius:0;margin:0}
+/* the clock is part of the picture */
+.clk{position:absolute;right:2cqw;top:2cqw;width:max(44px,11cqw);aspect-ratio:1;border-radius:50%;background:conic-gradient(#22c55e calc(var(--p)*1%),rgba(0,0,0,.5) 0);display:flex;align-items:center;justify-content:center;border:.6cqw solid #fff}
+.clk::before{content:&quot;&quot;;position:absolute;inset:14%;border-radius:50%;background:rgba(15,20,30,.92)}
+.clk span{position:relative;color:#fff;font-weight:800;font-size:max(13px,3.4cqw)}
+.clk.low{background:conic-gradient(#ef4444 calc(var(--p)*1%),rgba(0,0,0,.5) 0);animation:blink .6s infinite}
+.nm{position:absolute;left:30cqw;top:2cqw;background:rgba(0,0,0,.68);color:#fff;font-size:max(11px,2.5cqw);padding:.6cqw 2cqw;border-radius:99px;white-space:nowrap;max-width:46cqw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.cap{position:absolute;left:30cqw;right:16cqw;top:9cqw;background:#fff7cc;color:#222;border:.4cqw solid #222;padding:.8cqw 2cqw;font-size:max(12px,2.7cqw);font-weight:700;line-height:1.25;pointer-events:none}
+.stg .cap.dq{top:2cqw}
+.spk{position:absolute;background:#fff;color:#111;border:.4cqw solid #111;border-radius:3cqw;padding:1.2cqw 2cqw;max-width:52%;font-size:max(12px,2.6cqw);font-weight:600;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.4);animation:pop .4s ease-out}
+.spk::after{content:&quot;&quot;;position:absolute;left:14%;bottom:-3.2cqw;border:1.7cqw solid transparent;border-top-color:#111}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+/* answers are speech bubbles in the picture */
+.opts{position:absolute;left:0;right:0;bottom:0;height:28.18%;display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;padding:1.2cqw;background:rgba(0,0,0,.3)}
+.ob{border-radius:3cqw;border:.4cqw solid #111;background:#fff;color:#111;font-size:max(11px,2.6cqw);font-weight:700;padding:.4cqw 1.2cqw;line-height:1.15;cursor:pointer}
+.ob:hover:not(:disabled){background:#fff3b0}
+.ob.ok{background:#bbf7d0;border-color:#15803d}
+.ob.no{background:#fecaca;border-color:#b91c1c}
+.ob:disabled{opacity:1;cursor:default}
+.nb{position:absolute;right:2cqw;top:15cqw;background:#fffbe8;color:#222;border:.4cqw solid #8a6a2a;border-radius:1.6cqw;font-size:max(11px,2.4cqw);padding:.4cqw 1.4cqw;cursor:pointer}
+.npop{position:absolute;left:5%;right:5%;top:12%;bottom:30%;background:#fffbe8;color:#222;border:.5cqw solid #8a6a2a;border-radius:2cqw;padding:2cqw;overflow:auto;font-size:max(12px,2.5cqw);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.npop .note,.npop .ln{color:#444}
+.npop .sc{max-width:none}
+/* the other person acts out the result */
+.rc{transform-box:fill-box;transform-origin:50% 100%}
+.rc.r-full{animation:hop .5s ease-out 2}
+.rc.r-full.r-go{animation:hop .5s ease-out 2,walk 1.8s ease .9s forwards}
+.rc.r-partial{animation:tilt .6s ease-in-out 2}
+.rc.r-wrong,.rc.r-noticed{animation:jolt .25s linear 4}
+.rg{animation:flt 1s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+@keyframes walk{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}}
+@keyframes jolt{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes flt{50%{transform:translateY(-3px)}}
+.scene .mv{animation-duration:.9s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;transform-box:fill-box}
+.scene .m-wave,.scene .m-shake{transform-origin:50% 100%}
+.scene .sk{fill:#f2c9a0;stroke:#d09a6e;stroke-width:.8}
+@container (max-width:480px){.opts{position:static;height:auto;padding:6px;background:#1b1f2b}.ob{min-height:44px;font-size:13px}.stg .opts+*{}}
 
 &lt;/style&gt;
 &lt;/head&gt;
@@ -136,7 +205,6 @@ function Ci(x,y,r,f,ex){return &#x27;&lt;circle cx=&quot;&#x27;+x+&#x27;&quot; c
 function El(x,y,rx,ry,f,ex){return &#x27;&lt;ellipse cx=&quot;&#x27;+x+&#x27;&quot; cy=&quot;&#x27;+y+&#x27;&quot; rx=&quot;&#x27;+rx+&#x27;&quot; ry=&quot;&#x27;+ry+&#x27;&quot; fill=&quot;&#x27;+f+&#x27;&quot;&#x27;+(ex||&#x27;&#x27;)+&#x27;/&gt;&#x27;}
 function Pa(d,f,ex){return &#x27;&lt;path d=&quot;&#x27;+d+&#x27;&quot; fill=&quot;&#x27;+f+&#x27;&quot;&#x27;+(ex||&#x27;&#x27;)+&#x27;/&gt;&#x27;}
 function Ln(x1,y1,x2,y2,s,w){return &#x27;&lt;line x1=&quot;&#x27;+x1+&#x27;&quot; y1=&quot;&#x27;+y1+&#x27;&quot; x2=&quot;&#x27;+x2+&#x27;&quot; y2=&quot;&#x27;+y2+&#x27;&quot; stroke=&quot;&#x27;+s+&#x27;&quot; stroke-width=&quot;&#x27;+(w||2)+&#x27;&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;}
-function Gx(t,x,y,sc,rot){return &#x27;&lt;g transform=&quot;translate(&#x27;+x+&#x27;,&#x27;+y+&#x27;)&#x27;+(rot?&#x27; rotate(&#x27;+rot+&#x27;)&#x27;:&#x27;&#x27;)+(sc?&#x27; scale(&#x27;+sc+&#x27;)&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+t+&#x27;&lt;/g&gt;&#x27;}
 
 /* ---------- hands ---------- */
 var HS={fist:[&#x27;CCCC&#x27;,&#x27;across&#x27;],flat:[&#x27;UUUU&#x27;,&#x27;tuck&#x27;],point:[&#x27;UCCC&#x27;,&#x27;across&#x27;],V:[&#x27;UUCC&#x27;,&#x27;across&#x27;,1],five:[&#x27;UUUU&#x27;,&#x27;out&#x27;,1],ily:[&#x27;UCCU&#x27;,&#x27;out&#x27;],thumbup:[&#x27;CCCC&#x27;,&#x27;up&#x27;],thumbdown:[&#x27;CCCC&#x27;,&#x27;down&#x27;],y:[&#x27;CCCU&#x27;,&#x27;out&#x27;],w:[&#x27;UUUC&#x27;,&#x27;tuck&#x27;,1],a:[&#x27;CCCC&#x27;,&#x27;side&#x27;],ok:[&#x27;RUUU&#x27;,&#x27;ok&#x27;,1],cup:[&#x27;HHHH&#x27;,&#x27;out&#x27;],fold:[&#x27;HHHH&#x27;,&#x27;tuck&#x27;],ten:[&#x27;CCCC&#x27;,&#x27;up&#x27;],pinch:[&#x27;CCCC&#x27;,&#x27;pinch&#x27;],claw:[&#x27;HHHH&#x27;,&#x27;cupt&#x27;]};
@@ -162,8 +230,7 @@ function hand(k){
 var LOC={side:[122,44],chin:[80,82],mouth:[80,66],chest:[80,114],throat:[80,96],eyes:[80,42],ear:[112,48],front:[80,110],wrist:[62,126],shoulder:[116,102],forehead:[80,34],low:[80,122],cheek:[104,58]};
 var MG={tap:&#x27;tap&#x27;,push:&#x27;down&#x27;,out:&#x27;out&#x27;,up:&#x27;up&#x27;,circ:&#x27;circle&#x27;,shake:&#x27;rock&#x27;,wave:&#x27;wave&#x27;,hold:&#x27;hold&#x27;,chop:&#x27;chop&#x27;,nod:&#x27;nod&#x27;,hshake:&#x27;shake&#x27;,slide:&#x27;slide&#x27;,fold:&#x27;fold&#x27;};
 function sigCard(s,big){
-  var L=LOC[s.loc]||LOC.side,h=&#x27;&#x27;;
-  var skin=&#x27;#f2c9a0&#x27;;
+  var L=LOC[s.loc]||LOC.side,h=&#x27;&#x27;,skin=&#x27;#f2c9a0&#x27;;
   var headMv=(s.mot==&#x27;nod&#x27;||s.mot==&#x27;hshake&#x27;)?&#x27; mv m-&#x27;+s.mot:&#x27;&#x27;;
   h+=&#x27;&lt;svg class=&quot;sc&#x27;+(big?&#x27; big&#x27;:&#x27;&#x27;)+&#x27;&quot; viewBox=&quot;0 0 160 150&quot; role=&quot;img&quot; aria-label=&quot;&#x27;+(s.n||&#x27;signal&#x27;)+&#x27;&quot;&gt;&#x27;;
   h+=Pa(&#x27;M14 150Q14 100 58 94L102 94Q146 100 146 150Z&#x27;,&#x27;#8fa3bf&#x27;);
@@ -171,9 +238,7 @@ function sigCard(s,big){
   h+=&#x27;&lt;g class=&quot;&#x27;+headMv.trim()+&#x27;&quot; style=&quot;transform-origin:80px 70px&quot;&gt;&#x27;+Ci(80,46,27,skin,&#x27; class=&quot;sk&quot;&#x27;)+Pa(&#x27;M52 46Q52 16 80 16Q108 16 108 46Q99 29 80 29Q61 29 52 46Z&#x27;,&#x27;#3b2a20&#x27;)+Ci(70,48,2.4,&#x27;#222&#x27;)+Ci(90,48,2.4,&#x27;#222&#x27;)+&#x27;&lt;path d=&quot;M73 60Q80 65 87 60&quot; fill=&quot;none&quot; stroke=&quot;#9a5b45&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;&#x27;;
   if(s.loc==&#x27;wrist&#x27;){h+=&#x27;&lt;g transform=&quot;rotate(-28 40 140)&quot;&gt;&#x27;+R(8,128,74,16,&#x27;#8fa3bf&#x27;,7)+R(60,128,18,16,skin,6,&#x27; class=&quot;sk&quot;&#x27;)+Ci(68,136,6,&#x27;#444&#x27;)+Ci(68,136,4,&#x27;#cfd6e4&#x27;)+&#x27;&lt;/g&gt;&#x27;}
   if(s.hs!=&#x27;none&#x27;){
-    var sc=.98,px=L[0]-30*sc,py=L[1]-44*sc;
-    var rot=s.rot?&#x27; rotate(&#x27;+s.rot+&#x27; 30 40)&#x27;:&#x27;&#x27;;
-    var base=&#x27;&#x27;;
+    var sc=.98,px=L[0]-30*sc,py=L[1]-44*sc,rot=s.rot?&#x27; rotate(&#x27;+s.rot+&#x27; 30 40)&#x27;:&#x27;&#x27;,base=&#x27;&#x27;;
     if(s.h2){var b=s.h2;base=&#x27;&lt;g transform=&quot;translate(&#x27;+(L[0]+(b.dx||0)-30)+&#x27;,&#x27;+(L[1]+(b.dy||0)-40)+&#x27;) scale(.98) rotate(&#x27;+(b.rot||0)+&#x27; 30 40)&quot;&gt;&#x27;+hand(b.hs||&#x27;flat&#x27;)+&#x27;&lt;/g&gt;&#x27;}
     h+=base+&#x27;&lt;g class=&quot;mv m-&#x27;+(s.mot||&#x27;hold&#x27;)+&#x27;&quot; style=&quot;transform-origin:&#x27;+L[0]+&#x27;px &#x27;+(L[1]+26)+&#x27;px&quot;&gt;&lt;g transform=&quot;translate(&#x27;+px+&#x27;,&#x27;+py+&#x27;) scale(&#x27;+sc+&#x27;)&#x27;+rot+&#x27;&quot;&gt;&#x27;+hand(s.hs)+&#x27;&lt;/g&gt;&lt;/g&gt;&#x27;;
   }
@@ -182,32 +247,39 @@ function sigCard(s,big){
   return h+&#x27;&lt;/svg&gt;&#x27;;
 }
 
-/* ---------- people ---------- */
+/* ---------- people (rigged: they can perform a signal) ---------- */
+var TIPS={side:[18,-50],chin:[2,-38],mouth:[2,-44],chest:[0,-27],throat:[1,-35],eyes:[1,-52],ear:[11,-49],front:[11,-24],wrist:[12,-21],shoulder:[21,-36],forehead:[2,-62],low:[13,-12],cheek:[10,-45]};
 function P(x,y,o){
-  o=o||{};var s=o.s||&#x27;#f2c9a0&#x27;,hr=o.h||&#x27;#3b2a20&#x27;,t=o.t||&#x27;#4a6fa5&#x27;,p=o.p||&#x27;#2b2f3a&#x27;,sc=o.sc||1,fl=o.f?-1:1,m=o.m||&#x27;n&#x27;,a=o.a||&#x27;d&#x27;,g=&#x27;&#x27;;
+  o=o||{};var s=o.s||&#x27;#f2c9a0&#x27;,hr=o.h||&#x27;#3b2a20&#x27;,t=o.t||&#x27;#4a6fa5&#x27;,p=o.p||&#x27;#2b2f3a&#x27;,sc=o.sc||1,fl=o.f?-1:1,m=o.m||&#x27;n&#x27;,a=o.a||&#x27;d&#x27;,g=&#x27;&#x27;,sg=o.sig;
   g+=R(-9,-14,7.5,14,p,3)+R(1.5,-14,7.5,14,p,3);
   if(o.l)g+=R(-12,-55,24,26,hr,8);
+  if(o.tank)g+=R(-16,-40,8,26,&#x27;#8b95a5&#x27;,3);
   var arm=function(x1,y1,x2,y2){return Ln(x1,y1,x2,y2,t,6.5)+Ci(x2,y2,3.6,s)};
-  var back=arm(-10,-34,-14,-16),front;
-  if(a==&#x27;u&#x27;)front=arm(10,-34,22,-54);else if(a==&#x27;w&#x27;)front=arm(10,-34,24,-58);else if(a==&#x27;p&#x27;)front=arm(10,-34,28,-40);else if(a==&#x27;h&#x27;)front=arm(10,-34,22,-26);
-  else if(a==&#x27;c&#x27;)front=arm(10,-34,6,-47);else if(a==&#x27;x&#x27;){back=arm(-10,-34,8,-24);front=arm(10,-34,-8,-24)}else if(a==&#x27;b&#x27;){back=arm(-10,-34,10,-24);front=arm(10,-34,-8,-22)}else front=arm(10,-34,14,-16);
-  g+=back+R(-11,-39,22,29,t,8)+front;
-  g+=R(-3,-47,6,8,s)+Ci(0,-50,9.5,s);
+  var back=arm(-10,-34,-14,-16),front,hand_=&#x27;&#x27;,head_=&#x27;&#x27;;
+  if(sg&amp;&amp;sg.hs!=&#x27;none&#x27;&amp;&amp;TIPS[sg.loc]){
+    var tp=TIPS[sg.loc],k=.36,tx=tp[0],ty=tp[1];
+    front=Ln(10,-34,tx,ty+3,t,6.5);
+    if(sg.two)back=Ln(-10,-34,-tx,ty+3,t,6.5);
+    hand_=&#x27;&lt;g transform=&quot;translate(&#x27;+(tx-30*k)+&#x27;,&#x27;+(ty-44*k)+&#x27;) scale(&#x27;+k+&#x27;)&quot;&gt;&lt;g transform=&quot;rotate(&#x27;+(sg.rot||0)+&#x27; 30 40)&quot;&gt;&#x27;+(sg.h2?&#x27;&lt;g transform=&quot;translate(&#x27;+(sg.h2.dx||0)+&#x27;,&#x27;+(sg.h2.dy||0)+&#x27;) rotate(&#x27;+(sg.h2.rot||0)+&#x27; 30 40)&quot;&gt;&#x27;+hand(sg.h2.hs||&#x27;flat&#x27;)+&#x27;&lt;/g&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;g class=&quot;mv m-&#x27;+(sg.mot||&#x27;hold&#x27;)+&#x27;&quot;&gt;&#x27;+hand(sg.hs)+&#x27;&lt;/g&gt;&lt;/g&gt;&lt;/g&gt;&#x27;;
+    if(sg.two)hand_+=&#x27;&lt;g transform=&quot;translate(&#x27;+(-tx-30*k)+&#x27;,&#x27;+(ty-44*k)+&#x27;) scale(&#x27;+k+&#x27;)&quot;&gt;&lt;g class=&quot;mv m-&#x27;+(sg.mot||&#x27;hold&#x27;)+&#x27;&quot;&gt;&#x27;+hand(sg.hs)+&#x27;&lt;/g&gt;&lt;/g&gt;&#x27;;
+  }else{
+    if(a==&#x27;u&#x27;)front=arm(10,-34,22,-54);else if(a==&#x27;w&#x27;)front=arm(10,-34,24,-58);else if(a==&#x27;p&#x27;)front=arm(10,-34,28,-40);else if(a==&#x27;h&#x27;)front=arm(10,-34,22,-26);
+    else if(a==&#x27;c&#x27;)front=arm(10,-34,6,-47);else if(a==&#x27;x&#x27;){back=arm(-10,-34,8,-24);front=arm(10,-34,-8,-24)}else if(a==&#x27;b&#x27;){back=arm(-10,-34,10,-24);front=arm(10,-34,-8,-22)}else front=arm(10,-34,14,-16);
+    if(sg&amp;&amp;sg.hs==&#x27;none&#x27;&amp;&amp;(sg.mot==&#x27;nod&#x27;||sg.mot==&#x27;hshake&#x27;))head_=&#x27; mv m-&#x27;+sg.mot;
+  }
+  if(o.hold==&#x27;glass&#x27;)back=arm(-10,-34,-14,-24)+Pa(&#x27;M-18 -30L-10 -30L-12 -20L-16 -20Z&#x27;,&#x27;#cfe8ff&#x27;,&#x27; opacity=&quot;.9&quot;&#x27;);
+  else if(o.hold==&#x27;pen&#x27;)back=arm(-10,-34,-14,-20)+Ln(-16,-20,-10,-30,&#x27;#1d4ed8&#x27;,2);
+  g+=back+R(-11,-39,22,29,t,8)+front+hand_;
+  g+=R(-3,-47,6,8,s)+&#x27;&lt;g class=&quot;hd&#x27;+head_+&#x27;&quot;&gt;&#x27;+Ci(0,-50,9.5,s);
   g+=o.l?Pa(&#x27;M-10 -52Q-10 -62 0 -62Q10 -62 10 -52Q4 -57 0 -57Q-6 -57 -10 -52Z&#x27;,hr):El(0,-56,10,6,hr);
   var ex=o.look||2;
   if(m==&#x27;z&#x27;){g+=Ln(-5,-50,-1,-50,&#x27;#222&#x27;,1.4)+Ln(3,-50,7,-50,&#x27;#222&#x27;,1.4)}else g+=Ci(-2.5+ex,-50,1.3,&#x27;#222&#x27;)+Ci(4.5+ex,-50,1.3,&#x27;#222&#x27;);
-  g+=m==&#x27;s&#x27;?&#x27;&lt;path d=&quot;M-1 -45Q3 -42 7 -45&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.3&quot;/&gt;&#x27;:m==&#x27;w&#x27;?&#x27;&lt;path d=&quot;M-1 -43Q3 -46 7 -43&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.3&quot;/&gt;&#x27;:m==&#x27;o&#x27;?Ci(3,-44,1.7,&#x27;#7a3a2a&#x27;):&#x27;&lt;path d=&quot;M0 -44H6&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.3&quot;/&gt;&#x27;;
-  return &#x27;&lt;g transform=&quot;translate(&#x27;+x+&#x27;,&#x27;+y+&#x27;) scale(&#x27;+(sc*fl)+&#x27;,&#x27;+sc+&#x27;)&quot;&gt;&#x27;+g+&#x27;&lt;/g&gt;&#x27;;
-}
-/* NPC reaction face: mood n/s(understood)/q(confused)/a(alarmed) */
-function face(mood,skin){
-  var g=Ci(42,42,34,skin||&#x27;#f2c9a0&#x27;,&#x27; stroke=&quot;#d09a6e&quot; stroke-width=&quot;1.5&quot;&#x27;)+Pa(&#x27;M9 40Q9 8 42 8Q75 8 75 40Q64 22 42 22Q20 22 9 40Z&#x27;,&#x27;#3b2a20&#x27;);
-  g+=Ci(30,44,3.3,&#x27;#222&#x27;)+Ci(54,44,3.3,&#x27;#222&#x27;);
-  if(mood==&#x27;s&#x27;)g+=&#x27;&lt;path d=&quot;M28 58Q42 72 56 58&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;ellipse cx=&quot;22&quot; cy=&quot;54&quot; rx=&quot;5&quot; ry=&quot;3&quot; fill=&quot;#f08a8a&quot; opacity=&quot;.6&quot;/&gt;&lt;ellipse cx=&quot;62&quot; cy=&quot;54&quot; rx=&quot;5&quot; ry=&quot;3&quot; fill=&quot;#f08a8a&quot; opacity=&quot;.6&quot;/&gt;&#x27;;
-  else if(mood==&#x27;q&#x27;)g+=&#x27;&lt;path d=&quot;M30 62Q36 56 42 62T54 62&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;text x=&quot;60&quot; y=&quot;22&quot; font-size=&quot;22&quot; font-weight=&quot;700&quot; fill=&quot;#d97706&quot;&gt;?&lt;/text&gt;&#x27;;
-  else if(mood==&#x27;a&#x27;)g+=Ci(42,62,6,&#x27;#7a3a2a&#x27;)+&#x27;&lt;text x=&quot;60&quot; y=&quot;22&quot; font-size=&quot;24&quot; font-weight=&quot;700&quot; fill=&quot;#b91c1c&quot;&gt;!&lt;/text&gt;&#x27;;
-  else g+=&#x27;&lt;path d=&quot;M32 62H52&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;;
-  return &#x27;&lt;svg viewBox=&quot;0 0 84 84&quot; role=&quot;img&quot; aria-label=&quot;reaction&quot;&gt;&#x27;+g+&#x27;&lt;/svg&gt;&#x27;;
+  g+=m==&#x27;s&#x27;?&#x27;&lt;path d=&quot;M-1 -45Q3 -42 7 -45&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.3&quot;/&gt;&#x27;:m==&#x27;w&#x27;?&#x27;&lt;path d=&quot;M-1 -43Q3 -46 7 -43&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.3&quot;/&gt;&#x27;:m==&#x27;o&#x27;||m==&#x27;a&#x27;?Ci(3,-44,m==&#x27;a&#x27;?2.4:1.7,&#x27;#7a3a2a&#x27;):m==&#x27;q&#x27;?&#x27;&lt;path d=&quot;M-1 -43Q1 -46 3 -43T7 -43&quot; fill=&quot;none&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.2&quot;/&gt;&#x27;:&#x27;&lt;path d=&quot;M0 -44H6&quot; stroke=&quot;#7a3a2a&quot; stroke-width=&quot;1.3&quot;/&gt;&#x27;;
+  if(o.mask)g+=Ci(2,-50,7.5,&#x27;none&#x27;,&#x27; stroke=&quot;#2b3a55&quot; stroke-width=&quot;2&quot;&#x27;)+Ln(-6,-50,-10,-50,&#x27;#2b3a55&#x27;,1.6);
+  if(o.plug)g+=Ci(-9.4,-48,1.8,&#x27;#d33&#x27;)+Ci(9.4,-48,1.8,&#x27;#d33&#x27;);
+  g+=&#x27;&lt;/g&gt;&#x27;;
+  var gl=o.gl?&#x27;&lt;text class=&quot;rg&quot; x=&quot;&#x27;+(x+8*sc)+&#x27;&quot; y=&quot;&#x27;+(y-70*sc)+&#x27;&quot; font-size=&quot;&#x27;+(14*sc)+&#x27;&quot; font-weight=&quot;800&quot; fill=&quot;&#x27;+(o.gl==&#x27;!&#x27;?&#x27;#ef4444&#x27;:o.gl==&#x27;?&#x27;?&#x27;#f59e0b&#x27;:&#x27;#22c55e&#x27;)+&#x27;&quot;&gt;&#x27;+o.gl+&#x27;&lt;/text&gt;&#x27;:&#x27;&#x27;;
+  return &#x27;&lt;g class=&quot;rc&#x27;+(o.cls?&#x27; &#x27;+o.cls:&#x27;&#x27;)+&#x27;&quot; style=&quot;&#x27;+(o.css||&#x27;&#x27;)+&#x27;&quot;&gt;&lt;g transform=&quot;translate(&#x27;+x+&#x27;,&#x27;+y+&#x27;) scale(&#x27;+(sc*fl)+&#x27;,&#x27;+sc+&#x27;)&quot;&gt;&#x27;+g+&#x27;&lt;/g&gt;&#x27;+gl+&#x27;&lt;/g&gt;&#x27;;
 }
 
 /* ---------- props ---------- */
@@ -218,72 +290,88 @@ function windowP(x,y,w,h,c){return R(x,y,w,h,&#x27;#222&#x27;)+R(x+2,y+2,w-4,h-4
 function cam(x,y){return R(x,y,16,8,&#x27;#333&#x27;,2)+Ci(x+4,y+4,3,&#x27;#d33&#x27;)+R(x+14,y+2,6,4,&#x27;#555&#x27;)}
 function bubbles(n,seed){var g=&#x27;&#x27;,i;for(i=0;i&lt;n;i++){g+=Ci((seed*37+i*53)%300+10,(seed*19+i*41)%140+10,2+i%3,&#x27;none&#x27;,&#x27; stroke=&quot;#cfeaff&quot; stroke-width=&quot;1&quot; opacity=&quot;.7&quot;&#x27;)}return g}
 function bed(x,y,c){return R(x,y,120,16,&#x27;#7a5a3a&#x27;,3)+R(x+2,y-12,116,14,c||&#x27;#cfd6e4&#x27;,6)+R(x+2,y-24,34,16,&#x27;#fff&#x27;,7)+R(x,y-34,6,50,&#x27;#6a4a2c&#x27;,2)+R(x+114,y-20,6,36,&#x27;#6a4a2c&#x27;,2)}
-function mkScene(w,body){return &#x27;&lt;svg class=&quot;scene&quot; viewBox=&quot;0 0 320 160&quot; role=&quot;img&quot; aria-label=&quot;&#x27;+w+&#x27;&quot;&gt;&#x27;+body+&#x27;&lt;/svg&gt;&#x27;}
-function dark(op){return R(0,0,320,160,&#x27;#000&#x27;,0,&#x27; opacity=&quot;&#x27;+op+&#x27;&quot;&#x27;)}
+function exitSign(x,y){return R(x,y,22,8,&#x27;#1fa35a&#x27;,2)+R(x+3,y+3,16,2,&#x27;#eafff2&#x27;,1)}
 
-/* ---------- scene illustrations (viewBox 320x160) ---------- */
-var ART={
-bar:function(){var b=R(0,0,320,160,&#x27;#2b1f33&#x27;)+R(18,16,76,6,&#x27;#ff4f9a&#x27;,3)+R(18,16,76,6,&#x27;#ff4f9a&#x27;,3,&#x27; opacity=&quot;.35&quot; transform=&quot;translate(0,2) scale(1,2)&quot;&#x27;)+R(110,30,200,5,&#x27;#6b4a2f&#x27;);var i;for(i=0;i&lt;8;i++)b+=R(118+i*24,10,9,20,[&#x27;#3aa86b&#x27;,&#x27;#c47a2c&#x27;,&#x27;#4a7bd0&#x27;,&#x27;#c44a6a&#x27;][i%4],2);
- b+=R(0,112,320,48,&#x27;#4a2f1d&#x27;)+R(0,108,320,6,&#x27;#7a5232&#x27;);
- b+=P(36,138,{t:&#x27;#2f855a&#x27;,a:&#x27;u&#x27;,sc:1.05})+P(122,126,{t:&#x27;#d64561&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,m:&#x27;w&#x27;})+P(250,126,{t:&#x27;#3b6fb6&#x27;,f:1,m:&#x27;s&#x27;,a:&#x27;p&#x27;});
- b+=table(122,112,36)+table(250,112,36)+glass(112,106)+glass(130,106,&#x27;#ffd7a0&#x27;)+glass(246,106,&#x27;#ffd7a0&#x27;);
- return mkScene(&#x27;A bar. A man at the next table talks to your friend.&#x27;,b)},
-party:function(){var b=R(0,0,320,160,&#x27;#3a2d4f&#x27;)+R(0,118,320,42,&#x27;#2a2038&#x27;);var i;for(i=0;i&lt;9;i++)b+=Ci(20+i*36,16+(i%2)*8,5,[&#x27;#ff6b9a&#x27;,&#x27;#ffd36b&#x27;,&#x27;#6bd0ff&#x27;][i%3]);
- b+=Ln(0,14,320,24,&#x27;#caa&#x27;,1)+P(60,142,{t:&#x27;#2f855a&#x27;,a:&#x27;u&#x27;,sc:1.05})+P(150,138,{t:&#x27;#d64561&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,m:&#x27;w&#x27;,f:1})+P(220,138,{t:&#x27;#444&#x27;,m:&#x27;s&#x27;,f:1,a:&#x27;p&#x27;})+P(285,142,{t:&#x27;#c98a2c&#x27;,m:&#x27;s&#x27;,f:1});
- b+=table(190,128,30,&#x27;#6b4a2f&#x27;)+glass(184,121)+glass(198,121,&#x27;#ffd7a0&#x27;);return mkScene(&#x27;A party. A stranger stands very close to your friend.&#x27;,b)},
-meeting:function(){var b=R(0,0,320,160,&#x27;#d9d4c8&#x27;)+R(0,0,320,24,&#x27;#c4bdae&#x27;)+R(180,28,120,60,&#x27;#fff&#x27;,3,&#x27; stroke=&quot;#999&quot;&#x27;)+R(190,38,60,6,&#x27;#c2410c&#x27;)+R(190,52,90,4,&#x27;#aab&#x27;)+R(190,62,70,4,&#x27;#aab&#x27;)+R(190,72,80,4,&#x27;#aab&#x27;);
- b+=P(250,98,{t:&#x27;#2b2f3a&#x27;,sc:.7,m:&#x27;n&#x27;,f:1,a:&#x27;p&#x27;});b+=R(10,118,300,10,&#x27;#8a6a46&#x27;,3)+R(10,126,300,34,&#x27;#6a4a2c&#x27;);
- b+=P(60,128,{t:&#x27;#2f855a&#x27;,a:&#x27;u&#x27;,sc:1.05,m:&#x27;n&#x27;})+P(130,128,{t:&#x27;#4a6fa5&#x27;,m:&#x27;s&#x27;,h:&#x27;#222&#x27;,f:0})+P(200,128,{t:&#x27;#a04a8a&#x27;,m:&#x27;n&#x27;,l:1,h:&#x27;#222&#x27;,f:1})+El(95,120,10,3,&#x27;#fff&#x27;)+El(165,120,10,3,&#x27;#fff&#x27;);
- b+=door(8,44,34,64,&#x27;#8a6a46&#x27;);return mkScene(&#x27;A long meeting. The boss is talking.&#x27;,b)},
-library:function(){var b=R(0,0,320,160,&#x27;#e8dcc3&#x27;)+R(0,118,320,42,&#x27;#b99a6a&#x27;);var r,i;for(r=0;r&lt;3;r++){b+=R(190,12+r*34,124,4,&#x27;#6a4a2c&#x27;);for(i=0;i&lt;12;i++)b+=R(193+i*10,r*34-6+12+(i%3)*2,8,26-(i%3)*2,[&#x27;#c2410c&#x27;,&#x27;#1d4ed8&#x27;,&#x27;#15803d&#x27;,&#x27;#a16207&#x27;,&#x27;#6d28d9&#x27;][(i+r)%5],1)}
- b+=P(46,142,{t:&#x27;#2f855a&#x27;,a:&#x27;w&#x27;,sc:1.05})+P(104,142,{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:0,a:&#x27;x&#x27;,m:&#x27;s&#x27;})+P(270,124,{t:&#x27;#6b7280&#x27;,m:&#x27;n&#x27;,f:1,sc:.85});
- b+=table(150,122,40,&#x27;#8a6a46&#x27;)+R(136,108,24,12,&#x27;#fff&#x27;,1)+R(166,110,12,8,&#x27;#c2410c&#x27;,1);return mkScene(&#x27;A quiet library. The librarian is near the shelves.&#x27;,b)},
-cinema:function(){var b=R(0,0,320,160,&#x27;#111320&#x27;)+R(70,10,180,58,&#x27;#cfd8f0&#x27;,3,&#x27; opacity=&quot;.9&quot;&#x27;)+Ci(160,38,16,&#x27;#7a8ab8&#x27;,&#x27; opacity=&quot;.6&quot;&#x27;);var i;for(i=0;i&lt;6;i++)b+=R(20+i*50,92,38,34,&#x27;#2a2f4d&#x27;,8)+R(20+i*50,126,38,8,&#x27;#1a1d33&#x27;,3);
- b+=P(64,144,{t:&#x27;#2f855a&#x27;,m:&#x27;n&#x27;,sc:1.1,a:&#x27;u&#x27;,f:0})+P(114,144,{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,m:&#x27;n&#x27;,look:-1,f:1,sc:1.1})+dark(.28);return mkScene(&#x27;A dark movie theater. Everyone watches the screen.&#x27;,b)},
-concert:function(){var b=R(0,0,320,160,&#x27;#1c1235&#x27;)+Pa(&#x27;M60 0L100 70L20 70Z&#x27;,&#x27;#ff4fa0&#x27;,&#x27; opacity=&quot;.25&quot;&#x27;)+Pa(&#x27;M260 0L300 70L220 70Z&#x27;,&#x27;#4fa0ff&#x27;,&#x27; opacity=&quot;.25&quot;&#x27;)+R(100,76,120,8,&#x27;#444&#x27;)+P(160,76,{t:&#x27;#ff4fa0&#x27;,m:&#x27;s&#x27;,a:&#x27;u&#x27;,sc:1.1});
- var i;for(i=0;i&lt;9;i++)b+=Ci(18+i*37,130+(i%2)*10,12,&#x27;#0b0820&#x27;)+Ln(18+i*37,118,18+i*37,98+(i%3)*8,&#x27;#0b0820&#x27;,5)+Ci(18+i*37+8,92+(i%3)*8,4,&#x27;#ffe27a&#x27;);
- b+=P(70,152,{t:&#x27;#2f855a&#x27;,a:&#x27;w&#x27;,sc:1.15});return mkScene(&#x27;A loud live show. You cannot hear anyone.&#x27;,b)},
-door:function(){var b=R(0,0,320,160,&#x27;#1a1f2b&#x27;)+R(0,120,320,40,&#x27;#12151e&#x27;)+door(190,22,70,98,&#x27;#3a3f52&#x27;,1)+R(262,22,40,98,&#x27;#0e1118&#x27;);
- b+=P(70,142,{t:&#x27;#222a3a&#x27;,a:&#x27;u&#x27;,sc:1.1,f:0})+P(150,142,{t:&#x27;#2a3b5a&#x27;,a:&#x27;u&#x27;,sc:1.1,f:1,m:&#x27;n&#x27;});b+=R(0,0,320,160,&#x27;#000&#x27;,0,&#x27; opacity=&quot;.25&quot;&#x27;)+Pa(&#x27;M190 120L262 120L300 160L150 160Z&#x27;,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;)+cam(10,8)+El(150,150,40,5,&#x27;#000&#x27;,&#x27; opacity=&quot;.3&quot;&#x27;);
- return mkScene(&#x27;Before the door. Two shadows in a dark hallway.&#x27;,b)},
-roof:function(){var b=R(0,0,320,160,&#x27;#232a4a&#x27;)+Ci(270,28,16,&#x27;#f3e7b0&#x27;)+R(0,110,320,50,&#x27;#3a3f52&#x27;)+R(0,106,320,6,&#x27;#4a5068&#x27;);var i;for(i=0;i&lt;8;i++)b+=R(8+i*40,80+(i%3)*10,26,30,&#x27;#161a2d&#x27;)+R(14+i*40,86+(i%3)*10,5,5,&#x27;#ffd36b&#x27;);
- b+=P(60,132,{t:&#x27;#222a3a&#x27;,a:&#x27;d&#x27;,m:&#x27;n&#x27;,sc:1.05})+P(110,128,{t:&#x27;#2a3b5a&#x27;,a:&#x27;u&#x27;,f:1,m:&#x27;n&#x27;,sc:1.05})+P(250,120,{t:&#x27;#555&#x27;,f:1,sc:.9,a:&#x27;h&#x27;})+R(262,98,3,22,&#x27;#aaa&#x27;);
- return mkScene(&#x27;A rooftop at night. A guard walks near.&#x27;,b)},
-gala:function(){var b=R(0,0,320,160,&#x27;#3a1f2a&#x27;)+Pa(&#x27;M20 0L60 60L100 0Z&#x27;,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.2&quot;&#x27;)+Pa(&#x27;M230 0L270 60L310 0Z&#x27;,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.2&quot;&#x27;)+R(0,116,320,44,&#x27;#5a2a3a&#x27;);
- b+=P(60,140,{t:&#x27;#0f172a&#x27;,a:&#x27;h&#x27;,sc:1.1,f:0})+glass(86,116,&#x27;#ffd7a0&#x27;)+P(150,138,{t:&#x27;#c0304a&#x27;,l:1,h:&#x27;#222&#x27;,f:1,m:&#x27;s&#x27;})+P(215,138,{t:&#x27;#0f172a&#x27;,f:1,a:&#x27;h&#x27;,m:&#x27;s&#x27;})+P(285,140,{t:&#x27;#222&#x27;,f:1,sc:1.05,m:&#x27;n&#x27;})+R(275,96,22,6,&#x27;#888&#x27;,2);
- return mkScene(&#x27;A grand party. A guard stands near the exit.&#x27;,b)},
-casino:function(){var b=R(0,0,320,160,&#x27;#12301f&#x27;)+El(160,120,150,38,&#x27;#0f5a34&#x27;,&#x27; stroke=&quot;#6b4a2f&quot; stroke-width=&quot;5&quot;&#x27;)+Ci(120,112,6,&#x27;#d33&#x27;)+Ci(132,114,6,&#x27;#fff&#x27;)+Ci(200,110,6,&#x27;#222&#x27;)+R(150,100,10,14,&#x27;#fff&#x27;,1)+R(164,102,10,14,&#x27;#fff&#x27;,1);
- b+=P(160,100,{t:&#x27;#222&#x27;,f:0,m:&#x27;n&#x27;,sc:.95})+P(60,140,{t:&#x27;#2f855a&#x27;,a:&#x27;u&#x27;,sc:1.1})+P(260,140,{t:&#x27;#2a3b5a&#x27;,f:1,m:&#x27;n&#x27;,sc:1.1})+cam(150,6)+R(0,0,320,10,&#x27;#0a1a10&#x27;);
- return mkScene(&#x27;A casino. The dealer watches the players.&#x27;,b)},
-cams:function(){var b=R(0,0,320,160,&#x27;#1d2230&#x27;)+R(0,120,320,40,&#x27;#141824&#x27;)+R(0,60,320,3,&#x27;#2a3040&#x27;)+cam(30,14)+cam(230,14)+Pa(&#x27;M38 24L10 120L90 120Z&#x27;,&#x27;#ff4f4f&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;)+Pa(&#x27;M238 24L210 120L290 120Z&#x27;,&#x27;#ff4f4f&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;);
- b+=P(90,142,{t:&#x27;#222a3a&#x27;,a:&#x27;u&#x27;,sc:1.1,f:0})+P(250,142,{t:&#x27;#2a3b5a&#x27;,a:&#x27;d&#x27;,sc:1.1,f:1,m:&#x27;q&#x27;})+door(140,50,40,70,&#x27;#3a3f52&#x27;);return mkScene(&#x27;A hallway full of cameras. Your partner waits at the far end.&#x27;,b)},
-mom:function(){var b=R(0,0,320,160,&#x27;#f1e3cf&#x27;)+windowP(20,16,60,50,&#x27;#bfe0ff&#x27;)+R(0,118,320,42,&#x27;#c9a77a&#x27;)+P(236,108,{t:&#x27;#f4e9d4&#x27;,m:&#x27;w&#x27;,sc:.95,a:&#x27;c&#x27;})+bed(190,118,&#x27;#a8c4e8&#x27;);
- b+=P(80,142,{t:&#x27;#d97706&#x27;,l:1,h:&#x27;#6a3a1a&#x27;,f:0,sc:1.15,m:&#x27;q&#x27;})+R(120,100,22,18,&#x27;#cfd6e4&#x27;,3)+Ci(131,96,5,&#x27;#e8d9b0&#x27;)+R(150,108,12,10,&#x27;#fff&#x27;,1)+R(152,104,8,6,&#x27;#7ab8e8&#x27;,1);
- b+=R(100,112,16,6,&#x27;#c2410c&#x27;,2);return mkScene(&#x27;Your bedroom. Your throat hurts and you cannot talk. Mom comes in.&#x27;,b)},
-baby:function(){var b=R(0,0,320,160,&#x27;#2b2a46&#x27;)+Ci(36,30,14,&#x27;#f3e7b0&#x27;,&#x27; opacity=&quot;.7&quot;&#x27;)+R(0,120,320,40,&#x27;#3a3560&#x27;)+door(262,56,40,64,&#x27;#4a4478&#x27;)+R(150,70,90,50,&#x27;#c9b8ff&#x27;,6,&#x27; opacity=&quot;.25&quot;&#x27;)+R(150,70,90,6,&#x27;#8a7ad0&#x27;)+R(150,114,90,6,&#x27;#8a7ad0&#x27;);var i;for(i=0;i&lt;7;i++)b+=Ln(156+i*13,76,156+i*13,114,&#x27;#8a7ad0&#x27;,2);
- b+=R(170,92,50,22,&#x27;#ffe8c0&#x27;,8)+Ci(172,96,9,&#x27;#f2c9a0&#x27;)+El(205,104,24,8,&#x27;#a8c4e8&#x27;)+P(90,142,{t:&#x27;#2f855a&#x27;,a:&#x27;b&#x27;,sc:1.1,m:&#x27;z&#x27;,f:1})+P(282,142,{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,sc:1.1,m:&#x27;n&#x27;})+dark(.2);
- return mkScene(&#x27;A baby sleeps. Your partner is at the door.&#x27;,b)},
-blackout:function(){var b=R(0,0,320,160,&#x27;#0b0d16&#x27;)+R(0,120,320,40,&#x27;#080a12&#x27;)+El(60,110,6,3,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.9&quot;&#x27;);
- b+=P(110,142,{t:&#x27;#2f855a&#x27;,a:&#x27;u&#x27;,sc:1.1})+P(180,142,{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,sc:1.1,m:&#x27;q&#x27;})+El(60,110,30,14,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.1&quot;&#x27;)+R(250,70,40,50,&#x27;#10131f&#x27;,3)+dark(.12);
- return mkScene(&#x27;A blackout. The whole house is dark.&#x27;,b)},
-train:function(){var b=R(0,0,320,160,&#x27;#cfd8e6&#x27;)+windowP(10,14,90,50,&#x27;#7fb2e8&#x27;)+windowP(112,14,90,50,&#x27;#7fb2e8&#x27;)+windowP(214,14,90,50,&#x27;#7fb2e8&#x27;)+R(0,118,320,42,&#x27;#8a93a6&#x27;)+R(0,70,320,6,&#x27;#6b7488&#x27;);var i;for(i=0;i&lt;9;i++)b+=Ln(10+i*37,76,10+i*37,98,&#x27;#6b7488&#x27;,2);
- b+=P(60,142,{t:&#x27;#2f855a&#x27;,m:&#x27;w&#x27;,sc:1.1,a:&#x27;c&#x27;})+P(120,142,{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,m:&#x27;q&#x27;,sc:1.1})+P(220,142,{t:&#x27;#444&#x27;,m:&#x27;n&#x27;,sc:1.05,f:1})+P(280,142,{t:&#x27;#7a5a2a&#x27;,m:&#x27;n&#x27;,sc:1.05,f:1}) + door(0,0,0,0,&#x27;#0000&#x27;);
- return mkScene(&#x27;A crowded train. You feel sick and a friend stands next to you.&#x27;,b)},
-scuba:function(){var b=R(0,0,320,160,&#x27;#0f5a8a&#x27;)+R(0,0,320,60,&#x27;#1f78b8&#x27;,0,&#x27; opacity=&quot;.6&quot;&#x27;)+R(0,128,320,32,&#x27;#c9b27a&#x27;)+Pa(&#x27;M20 128Q40 100 60 128Z&#x27;,&#x27;#e8607a&#x27;)+Pa(&#x27;M240 128Q260 90 290 128Z&#x27;,&#x27;#e8a04a&#x27;)+bubbles(14,3);
- var d=function(x,y,c,f){return &#x27;&lt;g transform=&quot;translate(&#x27;+x+&#x27;,&#x27;+y+&#x27;) scale(&#x27;+(f?-1:1)+&#x27;,1)&quot;&gt;&#x27;+El(0,0,26,9,c)+Ci(-22,-2,8,&#x27;#222&#x27;)+Ci(-22,-2,6,&#x27;#9ad4ff&#x27;)+Ln(10,4,34,12,&#x27;#222&#x27;,3)+Ln(-4,4,-12,16,&#x27;#222&#x27;,3)+R(-6,-14,14,10,&#x27;#888&#x27;,3)+Ln(0,-6,-14,-16,&#x27;#222&#x27;,2)+&#x27;&lt;/g&gt;&#x27;};
- b+=d(110,86,&#x27;#e0b400&#x27;)+d(210,92,&#x27;#d64561&#x27;,1)+Ln(124,80,150,70,&#x27;#f2c9a0&#x27;,5)+Ci(152,69,4,&#x27;#f2c9a0&#x27;);return mkScene(&#x27;Underwater. Your buddy swims next to you.&#x27;,b)},
-factory:function(){var b=R(0,0,320,160,&#x27;#4a4f5a&#x27;)+R(0,118,320,42,&#x27;#2a2d36&#x27;)+R(200,36,100,82,&#x27;#6a7080&#x27;,4)+Ci(250,76,26,&#x27;#444&#x27;)+Ci(250,76,14,&#x27;#666&#x27;)+R(10,20,6,98,&#x27;#888&#x27;)+R(10,20,120,6,&#x27;#888&#x27;);var i;for(i=0;i&lt;8;i++)b+=Ln(20+i*14,26,20+i*14,40,&#x27;#ff9f1c&#x27;,3);
- b+=P(60,142,{t:&#x27;#d97706&#x27;,a:&#x27;u&#x27;,sc:1.1})+P(170,140,{t:&#x27;#2563eb&#x27;,f:1,sc:1.05,m:&#x27;n&#x27;})+R(262,118,40,6,&#x27;#ffd36b&#x27;);
- return mkScene(&#x27;A loud factory. Both of you wear ear plugs.&#x27;,b)},
-lost:function(){var b=R(0,0,320,160,&#x27;#dcd2bd&#x27;)+R(0,114,320,46,&#x27;#9a8f78&#x27;)+R(20,24,70,54,&#x27;#2c3e66&#x27;,4)+R(26,30,58,12,&#x27;#fff&#x27;)+Ln(30,36,70,36,&#x27;#2c3e66&#x27;,2)+R(220,30,80,70,&#x27;#8a6a46&#x27;,4)+R(230,40,28,28,&#x27;#bfe0ff&#x27;)+R(264,40,28,28,&#x27;#bfe0ff&#x27;);
- b+=P(80,142,{t:&#x27;#2f855a&#x27;,m:&#x27;w&#x27;,a:&#x27;u&#x27;,sc:1.1})+P(180,142,{t:&#x27;#7a4a2a&#x27;,s:&#x27;#a8713f&#x27;,f:1,m:&#x27;q&#x27;,sc:1.1})+R(180,152,0,0,&#x27;#000&#x27;);return mkScene(&#x27;A foreign city. You lost your wallet and have no shared language.&#x27;,b)},
-asl:function(){var b=R(0,0,320,160,&#x27;#d4d9e4&#x27;)+R(0,112,320,48,&#x27;#a7aec0&#x27;)+R(10,18,80,42,&#x27;#2c3e66&#x27;,4)+R(16,24,68,10,&#x27;#fff&#x27;)+R(220,24,90,60,&#x27;#fff&#x27;,4,&#x27; stroke=&quot;#889&quot;&#x27;)+Ln(230,40,300,40,&#x27;#c2410c&#x27;,3)+Ln(230,52,290,52,&#x27;#889&#x27;,2);
- b+=P(80,140,{t:&#x27;#2f855a&#x27;,a:&#x27;w&#x27;,sc:1.15})+P(210,138,{t:&#x27;#7a2a8a&#x27;,s:&#x27;#d9a679&#x27;,f:1,m:&#x27;s&#x27;,a:&#x27;h&#x27;,sc:1.15,l:1,h:&#x27;#222&#x27;})+R(204,106,32,18,&#x27;#fff&#x27;,2)+Ln(208,112,230,112,&#x27;#c2410c&#x27;,2)+Ln(208,118,226,118,&#x27;#889&#x27;,2);
- return mkScene(&#x27;A busy station. Your contact is Deaf and reads a map.&#x27;,b)},
-jsl:function(){var b=R(0,0,320,160,&#x27;#e8d9c8&#x27;)+R(0,118,320,42,&#x27;#b99a6a&#x27;)+R(20,16,10,70,&#x27;#c2410c&#x27;)+R(14,16,22,8,&#x27;#222&#x27;)+R(250,20,56,60,&#x27;#fff&#x27;,3,&#x27; stroke=&quot;#c2410c&quot; stroke-width=&quot;3&quot;&#x27;)+Ci(278,50,14,&#x27;#c2410c&#x27;);
- b+=P(80,142,{t:&#x27;#2f855a&#x27;,a:&#x27;h&#x27;,sc:1.15})+P(190,140,{t:&#x27;#2563eb&#x27;,a:&#x27;h&#x27;,f:1,m:&#x27;s&#x27;,sc:1.15,h:&#x27;#111&#x27;})+R(130,96,20,14,&#x27;#c9a060&#x27;,2)+Ln(130,102,150,102,&#x27;#8a6a2a&#x27;,2);return mkScene(&#x27;A street in Tokyo. A Deaf friend hands you a small package.&#x27;,b)}
+/* ---------- scenes: background, front props, cast, watchers and hot spots (viewBox 320 x 220) ---------- */
+var SCN={
+bar:{fl:&#x27;#4a2f1d&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#2b1f33&#x27;)+R(18,16,76,6,&#x27;#ff4f9a&#x27;,3)+R(18,16,76,6,&#x27;#ff4f9a&#x27;,3,&#x27; opacity=&quot;.35&quot; transform=&quot;translate(0,2) scale(1,2)&quot;&#x27;)+R(110,30,200,5,&#x27;#6b4a2f&#x27;),i;for(i=0;i&lt;8;i++)b+=R(118+i*24,10,9,20,[&#x27;#3aa86b&#x27;,&#x27;#c47a2c&#x27;,&#x27;#4a7bd0&#x27;,&#x27;#c44a6a&#x27;][i%4],2);return b+R(0,112,320,48,&#x27;#4a2f1d&#x27;)+R(0,108,320,6,&#x27;#7a5232&#x27;)+door(288,52,28,58,&#x27;#3a2a1a&#x27;)+exitSign(290,42)},
+ fr:function(){return table(122,112,36)+table(240,112,36)+glass(112,106)+glass(130,106,&#x27;#ffd7a0&#x27;)+glass(236,106,&#x27;#ffd7a0&#x27;)},
+ cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:50,y:152,o:{t:&#x27;#2f855a&#x27;,sc:1.15}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:125,y:130,o:{t:&#x27;#d64561&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,m:&#x27;w&#x27;},go:[22,0]},{id:&#x27;man&#x27;,role:&#x27;watch&#x27;,x:236,y:128,o:{t:&#x27;#3b6fb6&#x27;,f:1,m:&#x27;s&#x27;,a:&#x27;p&#x27;}}],watch:[{id:&#x27;man&#x27;}],hot:[{sig:&#x27;point_door&#x27;,x:298,y:84,r:16}]},
+party:{fl:&#x27;#2a2038&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#3a2d4f&#x27;)+R(0,118,320,42,&#x27;#2a2038&#x27;),i;for(i=0;i&lt;9;i++)b+=Ci(20+i*36,16+(i%2)*8,5,[&#x27;#ff6b9a&#x27;,&#x27;#ffd36b&#x27;,&#x27;#6bd0ff&#x27;][i%3]);return b+Ln(0,14,320,24,&#x27;#caa&#x27;,1)},
+ fr:function(){return table(190,128,30,&#x27;#6b4a2f&#x27;)+glass(184,121)+glass(198,121,&#x27;#ffd7a0&#x27;)},
+ cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:56,y:152,o:{t:&#x27;#2f855a&#x27;,sc:1.15}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:150,y:140,o:{t:&#x27;#d64561&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,m:&#x27;w&#x27;,f:1},go:[-62,6]},{id:&#x27;str&#x27;,role:&#x27;watch&#x27;,x:218,y:140,o:{t:&#x27;#444&#x27;,m:&#x27;s&#x27;,f:1,a:&#x27;p&#x27;}},{id:&#x27;ex&#x27;,role:&#x27;extra&#x27;,x:288,y:144,o:{t:&#x27;#c98a2c&#x27;,m:&#x27;s&#x27;,f:1}}],watch:[{id:&#x27;str&#x27;}],hot:[]},
+meet:{fl:&#x27;#6a4a2c&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#d9d4c8&#x27;)+R(0,0,320,24,&#x27;#c4bdae&#x27;)+R(180,28,120,60,&#x27;#fff&#x27;,3,&#x27; stroke=&quot;#999&quot;&#x27;)+R(190,38,60,6,&#x27;#c2410c&#x27;)+R(190,52,90,4,&#x27;#aab&#x27;)+R(190,62,70,4,&#x27;#aab&#x27;)+R(190,72,80,4,&#x27;#aab&#x27;);return b+R(10,118,300,10,&#x27;#8a6a46&#x27;,3)+R(10,126,300,34,&#x27;#6a4a2c&#x27;)+door(8,44,34,64,&#x27;#8a6a46&#x27;)},
+ fr:function(){return El(95,121,10,3,&#x27;#fff&#x27;)+El(165,121,10,3,&#x27;#fff&#x27;)},
+ cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:62,y:134,o:{t:&#x27;#2f855a&#x27;,sc:1.1,hold:&#x27;pen&#x27;}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:134,y:130,o:{t:&#x27;#4a6fa5&#x27;,m:&#x27;s&#x27;,h:&#x27;#222&#x27;}},{id:&#x27;ex&#x27;,role:&#x27;extra&#x27;,x:200,y:130,o:{t:&#x27;#a04a8a&#x27;,m:&#x27;n&#x27;,l:1,h:&#x27;#222&#x27;,f:1}},{id:&#x27;boss&#x27;,role:&#x27;watch&#x27;,x:252,y:98,o:{t:&#x27;#2b2f3a&#x27;,sc:.7,f:1,a:&#x27;p&#x27;}}],watch:[{id:&#x27;boss&#x27;}],hot:[{sig:&#x27;door_nod&#x27;,x:25,y:76,r:22}]},
+lib:{fl:&#x27;#b99a6a&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#e8dcc3&#x27;)+R(0,118,320,42,&#x27;#b99a6a&#x27;),r,i;for(r=0;r&lt;3;r++){b+=R(190,12+r*34,124,4,&#x27;#6a4a2c&#x27;);for(i=0;i&lt;12;i++)b+=R(193+i*10,r*34-6+12+(i%3)*2,8,26-(i%3)*2,[&#x27;#c2410c&#x27;,&#x27;#1d4ed8&#x27;,&#x27;#15803d&#x27;,&#x27;#a16207&#x27;,&#x27;#6d28d9&#x27;][(i+r)%5],1)}return b},
+ fr:function(){return table(150,122,40,&#x27;#8a6a46&#x27;)+R(136,108,24,12,&#x27;#fff&#x27;,1)+R(166,110,12,8,&#x27;#c2410c&#x27;,1)},
+ cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:46,y:144,o:{t:&#x27;#2f855a&#x27;,sc:1.1}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:104,y:144,o:{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,a:&#x27;x&#x27;,m:&#x27;s&#x27;},go:[26,0]},{id:&#x27;lib&#x27;,role:&#x27;watch&#x27;,x:272,y:126,o:{t:&#x27;#6b7280&#x27;,m:&#x27;n&#x27;,f:1,sc:.85}}],watch:[{id:&#x27;lib&#x27;}],hot:[{sig:&#x27;point_up&#x27;,x:252,y:44,r:26}]},
+cine:{fl:&#x27;#1a1d33&#x27;,dk:.34,bg:function(){var b=R(0,0,320,160,&#x27;#111320&#x27;)+R(70,10,180,58,&#x27;#cfd8f0&#x27;,3,&#x27; opacity=&quot;.9&quot;&#x27;)+Ci(160,38,16,&#x27;#7a8ab8&#x27;,&#x27; opacity=&quot;.6&quot;&#x27;),i;for(i=0;i&lt;6;i++)b+=R(20+i*50,92,38,34,&#x27;#2a2f4d&#x27;,8)+R(20+i*50,126,38,8,&#x27;#1a1d33&#x27;,3);return b},
+ fr:function(){return &#x27;&#x27;},
+ cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:64,y:148,o:{t:&#x27;#2f855a&#x27;,m:&#x27;n&#x27;,sc:1.1}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:116,y:148,o:{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,m:&#x27;n&#x27;,look:-1,f:1,sc:1.1}}],watch:[{x:300,y:70}],hot:[{sig:&#x27;shoulder_tap&#x27;,x:116,y:104,r:14},{sig:&#x27;knee_tap&#x27;,x:112,y:140,r:14}]},
+live:{fl:&#x27;#0b0820&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#1c1235&#x27;)+Pa(&#x27;M60 0L100 70L20 70Z&#x27;,&#x27;#ff4fa0&#x27;,&#x27; opacity=&quot;.25&quot;&#x27;)+Pa(&#x27;M260 0L300 70L220 70Z&#x27;,&#x27;#4fa0ff&#x27;,&#x27; opacity=&quot;.25&quot;&#x27;)+R(100,76,120,8,&#x27;#444&#x27;),i;for(i=0;i&lt;9;i++)b+=Ci(18+i*37,130+(i%2)*10,12,&#x27;#0b0820&#x27;)+Ln(18+i*37,118,18+i*37,98+(i%3)*8,&#x27;#0b0820&#x27;,5)+Ci(18+i*37+8,92+(i%3)*8,4,&#x27;#ffe27a&#x27;);return b},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;ex&#x27;,role:&#x27;extra&#x27;,x:160,y:76,o:{t:&#x27;#ff4fa0&#x27;,m:&#x27;s&#x27;,a:&#x27;u&#x27;,sc:1.1}},{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:70,y:156,o:{t:&#x27;#2f855a&#x27;,a:&#x27;w&#x27;,sc:1.15}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:140,y:156,o:{t:&#x27;#c98a2c&#x27;,m:&#x27;s&#x27;,sc:1.15,f:1}}],watch:[],hot:[]},
+door:{fl:&#x27;#12151e&#x27;,dk:.2,bg:function(){return R(0,0,320,160,&#x27;#1a1f2b&#x27;)+R(0,120,320,40,&#x27;#12151e&#x27;)+door(110,22,80,98,&#x27;#3a3f52&#x27;,1)+R(192,22,36,98,&#x27;#0e1118&#x27;)+Pa(&#x27;M110 120L190 120L226 160L84 160Z&#x27;,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;)+cam(10,8)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:48,y:152,o:{t:&#x27;#222a3a&#x27;,sc:1.2}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:262,y:132,o:{t:&#x27;#2a3b5a&#x27;,f:1,m:&#x27;n&#x27;,sc:.82}}],watch:[],hot:[{sig:&#x27;point_door&#x27;,x:150,y:70,r:24}]},
+roof:{fl:&#x27;#3a3f52&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#232a4a&#x27;)+Ci(270,28,16,&#x27;#f3e7b0&#x27;)+R(0,110,320,50,&#x27;#3a3f52&#x27;)+R(0,106,320,6,&#x27;#4a5068&#x27;),i;for(i=0;i&lt;8;i++)b+=R(8+i*40,80+(i%3)*10,26,30,&#x27;#161a2d&#x27;)+R(14+i*40,86+(i%3)*10,5,5,&#x27;#ffd36b&#x27;);return b+R(262,98,3,22,&#x27;#aaa&#x27;)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:56,y:140,o:{t:&#x27;#222a3a&#x27;,sc:1.1}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:120,y:134,o:{t:&#x27;#2a3b5a&#x27;,f:1,m:&#x27;n&#x27;,sc:1.1}},{id:&#x27;ex&#x27;,role:&#x27;extra&#x27;,x:252,y:122,o:{t:&#x27;#555&#x27;,f:1,sc:.9,a:&#x27;h&#x27;}}],watch:[],hot:[]},
+gala:{fl:&#x27;#5a2a3a&#x27;,bg:function(){return R(0,0,320,160,&#x27;#3a1f2a&#x27;)+Pa(&#x27;M20 0L60 60L100 0Z&#x27;,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.2&quot;&#x27;)+Pa(&#x27;M230 0L270 60L310 0Z&#x27;,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.2&quot;&#x27;)+R(0,116,320,44,&#x27;#5a2a3a&#x27;)+R(272,92,26,6,&#x27;#888&#x27;,2)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:54,y:150,o:{t:&#x27;#0f172a&#x27;,hold:&#x27;glass&#x27;,sc:1.15}},{id:&#x27;host&#x27;,role:&#x27;watch&#x27;,x:140,y:140,o:{t:&#x27;#c0304a&#x27;,l:1,h:&#x27;#222&#x27;,f:1,m:&#x27;s&#x27;}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:212,y:140,o:{t:&#x27;#0f172a&#x27;,f:1,m:&#x27;s&#x27;,a:&#x27;h&#x27;}},{id:&#x27;grd&#x27;,role:&#x27;watch&#x27;,x:286,y:142,o:{t:&#x27;#222&#x27;,f:1,sc:1.05,m:&#x27;n&#x27;}}],watch:[{id:&#x27;grd&#x27;},{id:&#x27;host&#x27;}],hot:[]},
+casino:{fl:&#x27;#0f5a34&#x27;,bg:function(){return R(0,0,320,160,&#x27;#12301f&#x27;)+El(160,122,150,38,&#x27;#0f5a34&#x27;,&#x27; stroke=&quot;#6b4a2f&quot; stroke-width=&quot;5&quot;&#x27;)+Ci(120,114,6,&#x27;#d33&#x27;)+Ci(132,116,6,&#x27;#fff&#x27;)+Ci(200,112,6,&#x27;#222&#x27;)+R(150,102,10,14,&#x27;#fff&#x27;,1)+R(164,104,10,14,&#x27;#fff&#x27;,1)+R(0,0,320,10,&#x27;#0a1a10&#x27;)+cam(150,6)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;dl&#x27;,role:&#x27;watch&#x27;,x:160,y:100,o:{t:&#x27;#222&#x27;,m:&#x27;n&#x27;,sc:.95}},{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:58,y:148,o:{t:&#x27;#2f855a&#x27;,sc:1.15}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:262,y:148,o:{t:&#x27;#2a3b5a&#x27;,f:1,m:&#x27;n&#x27;,sc:1.1}}],watch:[{id:&#x27;dl&#x27;}],hot:[]},
+cams:{fl:&#x27;#141824&#x27;,bg:function(){return R(0,0,320,160,&#x27;#1d2230&#x27;)+R(0,120,320,40,&#x27;#141824&#x27;)+R(0,60,320,3,&#x27;#2a3040&#x27;)+cam(30,14)+cam(230,14)+Pa(&#x27;M38 24L10 120L90 120Z&#x27;,&#x27;#ff4f4f&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;)+Pa(&#x27;M238 24L210 120L290 120Z&#x27;,&#x27;#ff4f4f&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;)+door(146,50,40,70,&#x27;#3a3f52&#x27;)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:60,y:152,o:{t:&#x27;#222a3a&#x27;,sc:1.2}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:268,y:140,o:{t:&#x27;#2a3b5a&#x27;,f:1,m:&#x27;q&#x27;,sc:1.05}}],watch:[{x:38,y:22},{x:238,y:22}],hot:[{sig:&#x27;point_door&#x27;,x:166,y:86,r:22}]},
+mom:{fl:&#x27;#c9a77a&#x27;,bg:function(){return R(0,0,320,160,&#x27;#f1e3cf&#x27;)+windowP(20,16,60,50,&#x27;#bfe0ff&#x27;)+R(0,118,320,42,&#x27;#c9a77a&#x27;)+R(120,38,70,4,&#x27;#8a6a46&#x27;)+R(130,26,16,12,&#x27;#fff&#x27;,2)+R(150,28,14,10,&#x27;#c2410c&#x27;,2)},
+ fr:function(){return bed(190,118,&#x27;#a8c4e8&#x27;)+R(120,100,22,18,&#x27;#cfd6e4&#x27;,3)+Ci(131,96,5,&#x27;#e8d9b0&#x27;)+R(150,108,12,10,&#x27;#fff&#x27;,1)+R(152,104,8,6,&#x27;#7ab8e8&#x27;,1)+R(100,112,16,6,&#x27;#c2410c&#x27;,2)+R(22,118,24,28,&#x27;#2563eb&#x27;,5)+R(26,122,16,5,&#x27;#1d4ed8&#x27;,2)},
+ cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:236,y:108,o:{t:&#x27;#f4e9d4&#x27;,m:&#x27;w&#x27;,sc:.95,a:&#x27;c&#x27;}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:88,y:150,o:{t:&#x27;#d97706&#x27;,l:1,h:&#x27;#6a3a1a&#x27;,m:&#x27;q&#x27;,sc:1.15},go:[34,0]}],watch:[],hot:[{sig:&#x27;point_throat&#x27;,x:236,y:68,r:16},{sig:&#x27;drink&#x27;,x:156,y:112,r:14},{sig:&#x27;pill&#x27;,x:108,y:114,r:14},{sig:&#x27;bag_no&#x27;,x:34,y:132,r:18},{sig:&#x27;point_up&#x27;,x:138,y:32,r:18}]},
+baby:{fl:&#x27;#3a3560&#x27;,dk:.2,bg:function(){var b=R(0,0,320,160,&#x27;#2b2a46&#x27;)+Ci(36,30,14,&#x27;#f3e7b0&#x27;,&#x27; opacity=&quot;.7&quot;&#x27;)+R(0,120,320,40,&#x27;#3a3560&#x27;)+door(262,56,40,64,&#x27;#4a4478&#x27;)+R(150,70,90,50,&#x27;#c9b8ff&#x27;,6,&#x27; opacity=&quot;.25&quot;&#x27;)+R(150,70,90,6,&#x27;#8a7ad0&#x27;)+R(150,114,90,6,&#x27;#8a7ad0&#x27;),i;for(i=0;i&lt;7;i++)b+=Ln(156+i*13,76,156+i*13,114,&#x27;#8a7ad0&#x27;,2);return b+R(170,92,50,22,&#x27;#ffe8c0&#x27;,8)+Ci(172,96,9,&#x27;#f2c9a0&#x27;)+El(205,104,24,8,&#x27;#a8c4e8&#x27;)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:84,y:152,o:{t:&#x27;#2f855a&#x27;,a:&#x27;b&#x27;,m:&#x27;n&#x27;,sc:1.15,f:1}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:284,y:144,o:{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,sc:1.05,m:&#x27;n&#x27;},go:[-44,0]}],watch:[],hot:[]},
+dark:{fl:&#x27;#080a12&#x27;,dk:.4,bg:function(){return R(0,0,320,160,&#x27;#0b0d16&#x27;)+R(0,120,320,40,&#x27;#080a12&#x27;)+El(60,112,30,14,&#x27;#ffd36b&#x27;,&#x27; opacity=&quot;.12&quot;&#x27;)+R(250,70,40,50,&#x27;#10131f&#x27;,3)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:104,y:152,o:{t:&#x27;#2f855a&#x27;,sc:1.15}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:196,y:152,o:{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,sc:1.1,m:&#x27;q&#x27;},go:[-60,0]}],watch:[],hot:[]},
+train:{fl:&#x27;#8a93a6&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#cfd8e6&#x27;)+windowP(10,14,90,50,&#x27;#7fb2e8&#x27;)+windowP(212,14,90,50,&#x27;#7fb2e8&#x27;)+R(0,118,320,42,&#x27;#8a93a6&#x27;)+R(0,70,320,6,&#x27;#6b7488&#x27;)+door(122,24,72,94,&#x27;#9aa6bb&#x27;)+Ln(158,26,158,116,&#x27;#6b7488&#x27;,2),i;for(i=0;i&lt;9;i++)b+=Ln(10+i*37,76,10+i*37,98,&#x27;#6b7488&#x27;,2);return b},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:54,y:150,o:{t:&#x27;#2f855a&#x27;,m:&#x27;w&#x27;,a:&#x27;c&#x27;,sc:1.15}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:100,y:150,o:{t:&#x27;#b45a8a&#x27;,l:1,h:&#x27;#5a2a1a&#x27;,f:1,m:&#x27;q&#x27;,sc:1.1}},{id:&#x27;p1&#x27;,role:&#x27;watch&#x27;,x:232,y:148,o:{t:&#x27;#444&#x27;,m:&#x27;n&#x27;,sc:1.05,f:1}},{id:&#x27;p2&#x27;,role:&#x27;watch&#x27;,x:288,y:148,o:{t:&#x27;#7a5a2a&#x27;,m:&#x27;n&#x27;,sc:1.05,f:1}}],watch:[{id:&#x27;p1&#x27;},{id:&#x27;p2&#x27;}],hot:[{sig:&#x27;point_door&#x27;,x:158,y:74,r:26}]},
+scuba:{fl:&#x27;#c9b27a&#x27;,bg:function(){return R(0,0,320,160,&#x27;#0f5a8a&#x27;)+R(0,0,320,60,&#x27;#1f78b8&#x27;,0,&#x27; opacity=&quot;.6&quot;&#x27;)+R(0,128,320,32,&#x27;#c9b27a&#x27;)+Pa(&#x27;M20 128Q40 100 60 128Z&#x27;,&#x27;#e8607a&#x27;)+Pa(&#x27;M240 128Q260 90 290 128Z&#x27;,&#x27;#e8a04a&#x27;)+bubbles(14,3)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:100,y:150,o:{t:&#x27;#e0b400&#x27;,sc:1.2,mask:1,tank:1,p:&#x27;#1d3b55&#x27;}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:220,y:146,o:{t:&#x27;#d64561&#x27;,f:1,sc:1.2,mask:1,tank:1,p:&#x27;#1d3b55&#x27;,look:-1}}],watch:[],hot:[{sig:&#x27;fist_chest&#x27;,x:100,y:122,r:16},{sig:&#x27;tap_tank&#x27;,x:86,y:122,r:12}]},
+fact:{fl:&#x27;#2a2d36&#x27;,bg:function(){var b=R(0,0,320,160,&#x27;#4a4f5a&#x27;)+R(0,118,320,42,&#x27;#2a2d36&#x27;)+R(210,36,100,82,&#x27;#6a7080&#x27;,4)+Ci(260,76,26,&#x27;#444&#x27;)+Ci(260,76,14,&#x27;#666&#x27;)+R(10,20,6,98,&#x27;#888&#x27;)+R(10,20,120,6,&#x27;#888&#x27;),i;for(i=0;i&lt;8;i++)b+=Ln(20+i*14,26,20+i*14,40,&#x27;#ff9f1c&#x27;,3);return b+R(262,118,40,6,&#x27;#ffd36b&#x27;)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:54,y:152,o:{t:&#x27;#d97706&#x27;,sc:1.15,plug:1}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:190,y:140,o:{t:&#x27;#2563eb&#x27;,f:1,sc:1,m:&#x27;n&#x27;,plug:1}}],watch:[],hot:[]},
+lost:{fl:&#x27;#9a8f78&#x27;,bg:function(){return R(0,0,320,160,&#x27;#dcd2bd&#x27;)+R(0,114,320,46,&#x27;#9a8f78&#x27;)+R(20,24,70,54,&#x27;#2c3e66&#x27;,4)+R(26,30,58,12,&#x27;#fff&#x27;)+Ln(30,36,70,36,&#x27;#2c3e66&#x27;,2)+R(220,30,80,70,&#x27;#8a6a46&#x27;,4)+R(230,40,28,28,&#x27;#bfe0ff&#x27;)+R(264,40,28,28,&#x27;#bfe0ff&#x27;)},
+ fr:function(){return &#x27;&#x27;},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:84,y:152,o:{m:&#x27;w&#x27;,sc:1.15,t:&#x27;#2f855a&#x27;}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:196,y:148,o:{t:&#x27;#7a4a2a&#x27;,s:&#x27;#a8713f&#x27;,f:1,m:&#x27;q&#x27;,sc:1.12},go:[-26,0]}],watch:[],hot:[{sig:&#x27;pocket_empty&#x27;,x:84,y:130,r:16},{sig:&#x27;train_arm&#x27;,x:55,y:50,r:24}]},
+asl:{fl:&#x27;#a7aec0&#x27;,bg:function(){return R(0,0,320,160,&#x27;#d4d9e4&#x27;)+R(0,112,320,48,&#x27;#a7aec0&#x27;)+R(10,18,80,42,&#x27;#2c3e66&#x27;,4)+R(16,24,68,10,&#x27;#fff&#x27;)+R(220,24,90,60,&#x27;#fff&#x27;,4,&#x27; stroke=&quot;#889&quot;&#x27;)+Ln(230,40,300,40,&#x27;#c2410c&#x27;,3)+Ln(230,52,290,52,&#x27;#889&#x27;,2)},
+ fr:function(){return R(194,112,34,20,&#x27;#fff&#x27;,2)+Ln(198,118,222,118,&#x27;#c2410c&#x27;,2)+Ln(198,124,218,124,&#x27;#889&#x27;,2)},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:76,y:152,o:{t:&#x27;#2f855a&#x27;,sc:1.2}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:212,y:148,o:{t:&#x27;#7a2a8a&#x27;,s:&#x27;#d9a679&#x27;,f:1,m:&#x27;s&#x27;,a:&#x27;h&#x27;,sc:1.2,l:1,h:&#x27;#222&#x27;}}],watch:[],hot:[]},
+jsl:{fl:&#x27;#b99a6a&#x27;,bg:function(){return R(0,0,320,160,&#x27;#e8d9c8&#x27;)+R(0,118,320,42,&#x27;#b99a6a&#x27;)+R(20,16,10,70,&#x27;#c2410c&#x27;)+R(14,16,22,8,&#x27;#222&#x27;)+R(250,20,56,60,&#x27;#fff&#x27;,3,&#x27; stroke=&quot;#c2410c&quot; stroke-width=&quot;3&quot;&#x27;)+Ci(278,50,14,&#x27;#c2410c&#x27;)},
+ fr:function(){return R(134,104,20,14,&#x27;#c9a060&#x27;,2)+Ln(134,110,154,110,&#x27;#8a6a2a&#x27;,2)},cast:[{id:&#x27;you&#x27;,role:&#x27;you&#x27;,x:84,y:152,o:{t:&#x27;#2f855a&#x27;,a:&#x27;h&#x27;,sc:1.2}},{id:&#x27;npc&#x27;,role:&#x27;npc&#x27;,x:196,y:150,o:{t:&#x27;#2563eb&#x27;,h:&#x27;#111&#x27;,f:1,m:&#x27;s&#x27;,sc:1.2}}],watch:[],hot:[]}
 };
-var ART_DEFAULT=function(){return mkScene(&#x27;Mission&#x27;,R(0,0,320,160,&#x27;#333&#x27;))};
+
+/* ---------- compose a scene picture. st: {you:sig, npcSig:sig, react, mood, susp, mv, thumb} ---------- */
+function stageSVG(key,st){
+  st=st||{};var S=SCN[key]||SCN.bar,mv=st.mv||{},b=&#x27;&#x27;,pos={};
+  b+=S.bg();
+  S.cast.forEach(function(e){
+    var o={},q;for(q in e.o)o[q]=e.o[q];
+    var x=e.x+(mv[e.id]||0);pos[e.id]=[x,e.y,o.sc||1];
+    if(e.role==&#x27;you&#x27;&amp;&amp;st.you)o.sig=st.you;
+    if(e.role==&#x27;npc&#x27;){
+      if(st.npcSig)o.sig=st.npcSig;
+      if(st.react){var r=st.react;o.m=r==&#x27;full&#x27;?&#x27;s&#x27;:r==&#x27;partial&#x27;?&#x27;q&#x27;:r==&#x27;wrong&#x27;||r==&#x27;noticed&#x27;?&#x27;a&#x27;:&#x27;n&#x27;;o.gl=r==&#x27;partial&#x27;?&#x27;?&#x27;:r==&#x27;wrong&#x27;||r==&#x27;noticed&#x27;?&#x27;!&#x27;:&#x27;&#x27;;o.cls=&#x27;r-&#x27;+r;if(r==&#x27;full&#x27;&amp;&amp;e.go){o.css=&#x27;--dx:&#x27;+e.go[0]+&#x27;px;--dy:&#x27;+e.go[1]+&#x27;px&#x27;;o.cls+=&#x27; r-go&#x27;}}
+      if(st.mood)o.m=st.mood;
+    }
+    b+=P(x,e.y,o);
+  });
+  b+=S.fr();
+  b+=R(0,158,320,62,S.fl)+R(0,158,320,3,&#x27;#000&#x27;,0,&#x27; opacity=&quot;.25&quot;&#x27;);
+  var sp=st.susp||0,you=pos.you;
+  if(S.watch&amp;&amp;S.watch.length&amp;&amp;you&amp;&amp;!st.thumb){
+    S.watch.forEach(function(w){
+      var wx,wy;if(w.id){var p=pos[w.id];wx=p[0];wy=p[1]-52*p[2]}else{wx=w.x;wy=w.y}
+      var ax=you[0],ay=you[1]-50*you[2],sw=6+sp*.35,col=sp&gt;=60?&#x27;#ef4444&#x27;:&#x27;#f59e0b&#x27;;
+      b+=Pa(&#x27;M&#x27;+wx+&#x27; &#x27;+wy+&#x27;L&#x27;+(ax-sw)+&#x27; &#x27;+(ay-sw)+&#x27;L&#x27;+(ax+sw)+&#x27; &#x27;+(ay+sw)+&#x27;Z&#x27;,col,&#x27; opacity=&quot;&#x27;+(.05+sp*.0032)+&#x27;&quot;&#x27;);
+      b+=&#x27;&lt;g transform=&quot;translate(&#x27;+wx+&#x27;,&#x27;+(wy-20)+&#x27;)&quot;&gt;&#x27;+El(0,0,8,4.5,&#x27;#fff&#x27;,&#x27; stroke=&quot;&#x27;+col+&#x27;&quot; stroke-width=&quot;1.5&quot;&#x27;)+Ci(0,0,2.6+sp*.02,col)+&#x27;&lt;/g&gt;&#x27;;
+    });
+  }
+  if(S.dk)b+=R(0,0,320,220,&#x27;#000&#x27;,0,&#x27; opacity=&quot;&#x27;+S.dk+&#x27;&quot;&#x27;);
+  return &#x27;&lt;svg class=&quot;scene&quot; viewBox=&quot;0 0 320 220&quot; role=&quot;img&quot; aria-label=&quot;Scene&quot;&gt;&#x27;+b+&#x27;&lt;/svg&gt;&#x27;;
+}
+function castPos(key,id,mv){var S=SCN[key]||SCN.bar,e=S.cast.filter(function(c){return c.id==id})[0];return e?{x:e.x+((mv&amp;&amp;mv[id])||0),y:e.y,s:e.o.sc||1}:{x:160,y:120,s:1}}
 
 /* ---------- what each idea means (plain English) ---------- */
 var CT={freeze:&#x27;Freeze. Do not move.&#x27;,stop:&#x27;Stop&#x27;,low:&#x27;Get low and stay hidden&#x27;,calm:&#x27;Stay calm&#x27;,look:&#x27;Look over there&#x27;,door:&#x27;The door&#x27;,outside:&#x27;Let us talk outside&#x27;,enter:&#x27;Go in now&#x27;,ok:&#x27;Everything is fine&#x27;,ready:&#x27;I am ready&#x27;,up:&#x27;Go up&#x27;,down:&#x27;Go down&#x27;,bad:&#x27;Bad. No good.&#x27;,abort:&#x27;Abort the mission&#x27;,hurt:&#x27;Something hurts&#x27;,lowair:&#x27;I am low on air&#x27;,cut:&#x27;Cut it. Stop.&#x27;,outair:&#x27;I am out of air!&#x27;,stopmachine:&#x27;Stop the machine&#x27;,maybe:&#x27;Maybe&#x27;,level:&#x27;Stay at this depth&#x27;,unsure:&#x27;I am not sure&#x27;,two:&#x27;Two&#x27;,twoguards:&#x27;There are two guards&#x27;,five:&#x27;Five&#x27;,fivemin:&#x27;I need five more minutes&#x27;,time:&#x27;Time&#x27;,late:&#x27;We are late&#x27;,hurry:&#x27;Hurry up&#x27;,quiet:&#x27;Be quiet&#x27;,hello:&#x27;Hello&#x27;,attn:&#x27;Hey, look at me&#x27;,no:&#x27;No&#x27;,yes:&#x27;Yes&#x27;,here:&#x27;I am here&#x27;,brb:&#x27;I will be back in a minute&#x27;,followme:&#x27;Follow me&#x27;,leave:&#x27;Let us leave&#x27;,listen:&#x27;Listen&#x27;,rescue:&#x27;Get me away from this person&#x27;,more:&#x27;More&#x27;,stay:&#x27;Stay close to me&#x27;,found:&#x27;I found you&#x27;,encore:&#x27;Encore! Play more!&#x27;,unsafe:&#x27;I am not safe. I need help.&#x27;,danger:&#x27;Danger!&#x27;,follow:&#x27;Follow him&#x27;,target:&#x27;I see the target&#x27;,asleep:&#x27;The baby is asleep&#x27;,unwell:&#x27;I feel sick&#x27;,throat:&#x27;My throat hurts&#x27;,water:&#x27;I want water&#x27;,medicine:&#x27;I need medicine&#x27;,shelf:&#x27;It is on that shelf&#x27;,noschool:&#x27;I cannot go to school&#x27;,cough:&#x27;I have a cough&#x27;,lost:&#x27;I lost something&#x27;,lostwallet:&#x27;I lost my wallet&#x27;,station:&#x27;Where is the station?&#x27;,police:&#x27;I need the police&#x27;,eat:&#x27;Let us eat&#x27;,help:&#x27;I need help&#x27;,thanks:&#x27;Thank you&#x27;,sorry:&#x27;I am sorry&#x27;,please:&#x27;Please&#x27;,ily:&#x27;I love you&#x27;,book:&#x27;Pass me that book&#x27;,comehere:&#x27;Come here&#x27;,exit:&#x27;Let us step out of the room&#x27;,getoff:&#x27;Let us get off here&#x27;,hold:&#x27;Hold your position&#x27;,wait:&#x27;Wait here&#x27;};
@@ -371,37 +459,37 @@ var SC=[
  goal:&#x27;Tell Mia: &quot;Let us leave. Let us talk outside.&quot;&#x27;,codes:[&#x27;ear_tap&#x27;,&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;],knows:[&#x27;ear_tap&#x27;,&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;,&#x27;tap2&#x27;],
  con:{watch:[{n:&#x27;the man&#x27;,k:34}],max:2,time:25},need:[&#x27;leave&#x27;,&#x27;outside&#x27;],bad:[],
  pal:[&#x27;ear_tap&#x27;,&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;,&#x27;point_door&#x27;,&#x27;tap2&#x27;,&#x27;thumb_up&#x27;,&#x27;wave&#x27;,&#x27;shh&#x27;,&#x27;head_shake&#x27;,&#x27;fist_up&#x27;],sol:[&#x27;ear_tap&#x27;,&#x27;point_door&#x27;],
- ev:[{at:.35,t:&#x27;The man leans closer to Mia.&#x27;,s:8},{at:.7,t:&#x27;The man puts his hand on Mia\&#x27;s chair.&#x27;,s:10}],
+ ev:[{at:.35,t:&#x27;The man leans closer to Mia.&#x27;,s:8,mv:[&#x27;man&#x27;,-14]},{at:.7,t:&#x27;The man puts his hand on Mia\&#x27;s chair.&#x27;,s:10,mv:[&#x27;man&#x27;,-14]}],
  out:{full:&#x27;Mia nods, picks up her bag and says, &quot;Excuse me, I need some air.&quot; The man does not notice a thing.&#x27;,partial:&#x27;Mia understands only part of it. She hesitates while the man keeps talking.&#x27;,wrong:&#x27;Mia looks puzzled and does something else.&#x27;,none:&#x27;Mia just stares at your hands. The man keeps talking.&#x27;}},
 {id:&#x27;party&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;social&#x27;,art:&#x27;party&#x27;,title:&#x27;Do Not Leave Me Alone&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Jo&#x27;,
  sit:&#x27;At a party, a stranger stands very close to your friend Jo. Jo glances at you. You want to say that Jo should come to you. You also know the &quot;Signal for Help&quot;.&#x27;,
  goal:&#x27;Tell Jo: &quot;Get me away from this person. Stay close to me.&quot;&#x27;,codes:[&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;,&#x27;signal_help&#x27;],knows:[&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;,&#x27;signal_help&#x27;],
  con:{watch:[{n:&#x27;the stranger&#x27;,k:25}],max:3,time:25},need:[&#x27;rescue&#x27;,&#x27;stay&#x27;],eq:{rescue:[&#x27;unsafe&#x27;]},bad:[&#x27;ok&#x27;],
  pal:[&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;,&#x27;signal_help&#x27;,&#x27;thumb_up&#x27;,&#x27;wave&#x27;,&#x27;shh&#x27;,&#x27;tap2&#x27;,&#x27;nod&#x27;,&#x27;ear_tap&#x27;],sol:[&#x27;hair_tuck&#x27;,&#x27;glass_tap&#x27;],
- ev:[{at:.5,t:&#x27;The stranger steps even closer.&#x27;,s:10}],
+ ev:[{at:.5,t:&#x27;The stranger steps even closer.&#x27;,s:10,mv:[&#x27;str&#x27;,-16]}],
  out:{full:&#x27;Jo says, &quot;Oh, I need to show you something!&quot; and walks over to your side.&#x27;,partial:&#x27;Jo understands something is wrong, but not what to do.&#x27;,wrong:&#x27;Jo smiles and gives you a thumbs up. The stranger stays.&#x27;,none:&#x27;Jo shrugs and keeps talking to the stranger.&#x27;}},
-{id:&#x27;meet&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;meet&#x27;,art:&#x27;meeting&#x27;,title:&#x27;Dead-Bored Meeting&#x27;,tag:&#x27;Undercover&#x27;,who:&#x27;Ren&#x27;,
+{id:&#x27;meet&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;meet&#x27;,art:&#x27;meet&#x27;,title:&#x27;Dead-Bored Meeting&#x27;,tag:&#x27;Undercover&#x27;,who:&#x27;Ren&#x27;,
  sit:&#x27;You are in a very long meeting. You hold a pen in one hand. The boss keeps looking at the room. Ren sits across the table.&#x27;,
  goal:&#x27;Tell Ren: &quot;I need five more minutes. Then let us step out.&quot;&#x27;,codes:[],knows:[],
  con:{one:1,watch:[{n:&#x27;the boss&#x27;,k:40}],max:2,time:22},need:[&#x27;fivemin&#x27;,&#x27;exit&#x27;],bad:[],
  pal:[&#x27;five_fingers&#x27;,&#x27;five_low&#x27;,&#x27;tap_wrist&#x27;,&#x27;point_door&#x27;,&#x27;door_nod&#x27;,&#x27;x_arms&#x27;,&#x27;wave&#x27;,&#x27;thumb_up&#x27;,&#x27;shh&#x27;],sol:[&#x27;five_low&#x27;,&#x27;door_nod&#x27;],
  ev:[{at:.5,t:&#x27;The boss glances your way.&#x27;,s:12}],
  out:{full:&#x27;Ren gives a tiny nod. Five minutes later you both slip out. The boss never notices.&#x27;,partial:&#x27;Ren got half the message and looks confused.&#x27;,wrong:&#x27;Ren raises a hand and asks a question out loud. Everyone looks at you.&#x27;,none:&#x27;Ren stares at the slides.&#x27;}},
-{id:&#x27;lib&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;lib&#x27;,art:&#x27;library&#x27;,title:&#x27;Library Whisper&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Nao&#x27;,
+{id:&#x27;lib&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;lib&#x27;,art:&#x27;lib&#x27;,title:&#x27;Library Whisper&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Nao&#x27;,
  sit:&#x27;You are in a silent library. Nao is across the table, reading. The librarian walks the aisle. You need a book from the high shelf, and you want Nao to come over.&#x27;,
  goal:&#x27;Get Nao\&#x27;s attention. Then say: &quot;Pass me that book. Come here.&quot;&#x27;,codes:[],knows:[],
  con:{nl:1,watch:[{n:&#x27;the librarian&#x27;,k:55}],max:3,time:25},need:[&#x27;book&#x27;,&#x27;comehere&#x27;],bad:[],
  pal:[&#x27;shoulder_tap&#x27;,&#x27;tap2&#x27;,&#x27;wave&#x27;,&#x27;point_up&#x27;,&#x27;beckon&#x27;,&#x27;shh&#x27;,&#x27;thumb_up&#x27;,&#x27;nod&#x27;,&#x27;point_door&#x27;],sol:[&#x27;shoulder_tap&#x27;,&#x27;point_up&#x27;,&#x27;beckon&#x27;],
  ev:[{at:.6,t:&#x27;The librarian slows down near your table.&#x27;,s:10}],
  out:{full:&#x27;Nao looks up, spots the shelf, hands you the book and sits beside you. Not one sound.&#x27;,partial:&#x27;Nao understands part of it and whispers, &quot;What?&quot; The librarian frowns.&#x27;,wrong:&#x27;Nao frowns at you.&#x27;,none:&#x27;Nao keeps reading. She never saw your hands.&#x27;}},
-{id:&#x27;cine&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;social&#x27;,art:&#x27;cinema&#x27;,title:&#x27;Dark Cinema&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Jo&#x27;,
+{id:&#x27;cine&#x27;,ch:0,mode:&#x27;construct&#x27;,type:&#x27;social&#x27;,art:&#x27;cine&#x27;,title:&#x27;Dark Cinema&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Jo&#x27;,
  sit:&#x27;You sit in a dark cinema. Jo watches the screen. Nobody can see your hands. You need to leave for a minute. You and Jo share a code: knee tap twice = back soon.&#x27;,
  goal:&#x27;Get Jo\&#x27;s attention in the dark. Then say: &quot;I will be back in a minute.&quot;&#x27;,codes:[&#x27;knee_tap&#x27;,&#x27;squeeze&#x27;],knows:[&#x27;knee_tap&#x27;,&#x27;squeeze&#x27;],
  con:{dark:1,nl:1,watch:[{n:&#x27;the people behind you&#x27;,k:30}],max:2,time:20},need:[&#x27;brb&#x27;],bad:[],
  pal:[&#x27;shoulder_tap&#x27;,&#x27;knee_tap&#x27;,&#x27;squeeze&#x27;,&#x27;point_door&#x27;,&#x27;phone_light&#x27;,&#x27;tap_wrist&#x27;,&#x27;wave&#x27;,&#x27;thumb_up&#x27;,&#x27;nod&#x27;],sol:[&#x27;shoulder_tap&#x27;,&#x27;knee_tap&#x27;],
  ev:[{at:.5,t:&#x27;The film gets quiet. Everyone is still.&#x27;,s:0}],
  out:{full:&#x27;Jo gives your hand a squeeze. You slip out. Nobody even turns around.&#x27;,partial:&#x27;Jo turns and whispers, &quot;What?&quot; People shush you.&#x27;,wrong:&#x27;Jo looks at you in the dark.&#x27;,none:&#x27;Jo never noticed. You wave in the dark.&#x27;}},
-{id:&#x27;live&#x27;,ch:0,mode:&#x27;decode&#x27;,type:&#x27;concert&#x27;,art:&#x27;concert&#x27;,title:&#x27;Same Move, New Meaning&#x27;,tag:&#x27;Decode&#x27;,who:&#x27;a friend&#x27;,
+{id:&#x27;live&#x27;,ch:0,mode:&#x27;decode&#x27;,type:&#x27;concert&#x27;,art:&#x27;live&#x27;,title:&#x27;Same Move, New Meaning&#x27;,tag:&#x27;Decode&#x27;,who:&#x27;a friend&#x27;,
  sit:&#x27;The same small move can mean different things in different places. Read each scene. The picture shows what your friend does.&#x27;,
  qs:[{ctx:&#x27;concert&#x27;,line:&#x27;At the show: the band leaves the stage. The crowd roars. Your friend signals you.&#x27;,sig:&#x27;tap2&#x27;,opts:[&#x27;encore&#x27;,&#x27;found&#x27;,&#x27;ready&#x27;,&#x27;leave&#x27;],ans:&#x27;encore&#x27;},
  {ctx:&#x27;social&#x27;,line:&#x27;At a bar: a man will not stop talking to your friend. She signals you and looks at you.&#x27;,sig:&#x27;tap2&#x27;,opts:[&#x27;encore&#x27;,&#x27;found&#x27;,&#x27;ready&#x27;,&#x27;leave&#x27;],ans:&#x27;leave&#x27;},
@@ -455,9 +543,9 @@ var SC=[
  goal:&#x27;Tell Sam: &quot;The baby is asleep. Be quiet.&quot;&#x27;,codes:[],knows:[],
  con:{one:1,far:1,max:2,time:20},need:[&#x27;asleep&#x27;,&#x27;quiet&#x27;],bad:[],
  pal:[&#x27;cheek_rest&#x27;,&#x27;head_hand&#x27;,&#x27;pillow_hands&#x27;,&#x27;shh&#x27;,&#x27;palm_down&#x27;,&#x27;wave&#x27;,&#x27;thumb_up&#x27;,&#x27;point_door&#x27;,&#x27;nod&#x27;],sol:[&#x27;head_hand&#x27;,&#x27;palm_down&#x27;],
- ev:[{at:.5,t:&#x27;Sam takes a heavy step into the room.&#x27;,s:0},{at:.8,t:&#x27;The baby stirs.&#x27;,s:0}],
+ ev:[{at:.5,t:&#x27;Sam takes a heavy step into the room.&#x27;,s:0,mv:[&#x27;npc&#x27;,-22]},{at:.8,t:&#x27;The baby stirs.&#x27;,s:0}],
  out:{full:&#x27;Sam stops, tiptoes in and gives you a thumbs up. The baby sleeps on.&#x27;,partial:&#x27;Sam half-understands and frowns, unsure.&#x27;,wrong:&#x27;Sam waves back loudly.&#x27;,none:&#x27;Sam cannot tell what you mean and clomps in.&#x27;}},
-{id:&#x27;dark&#x27;,ch:2,mode:&#x27;construct&#x27;,type:&#x27;home&#x27;,art:&#x27;blackout&#x27;,title:&#x27;Blackout&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Mia&#x27;,
+{id:&#x27;dark&#x27;,ch:2,mode:&#x27;construct&#x27;,type:&#x27;home&#x27;,art:&#x27;dark&#x27;,title:&#x27;Blackout&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Mia&#x27;,
  sit:&#x27;The power goes out. The whole house is pitch black. Your little sister Mia is in the room, but you cannot see her. You hear her breathing.&#x27;,
  goal:&#x27;Get her attention, then say: &quot;I am here. Follow me.&quot;&#x27;,codes:[&#x27;squeeze&#x27;],knows:[&#x27;squeeze&#x27;],
  con:{dark:1,nl:1,max:3,time:20},need:[&#x27;here&#x27;,&#x27;followme&#x27;],bad:[],
@@ -479,7 +567,7 @@ var SC=[
  pal:[&#x27;tap_tank&#x27;,&#x27;flashlight&#x27;,&#x27;fist_chest&#x27;,&#x27;thumb_up&#x27;,&#x27;thumb_down&#x27;,&#x27;flat_throat&#x27;,&#x27;ok_circle&#x27;,&#x27;palm_rock&#x27;,&#x27;palm_up&#x27;,&#x27;wave&#x27;],sol:[&#x27;tap_tank&#x27;,&#x27;fist_chest&#x27;,&#x27;thumb_up&#x27;],
  ev:[{at:.6,t:&#x27;Your gauge needle drops.&#x27;,s:0}],
  out:{full:&#x27;Your buddy turns, holds up an OK sign and swims up with you at a slow pace.&#x27;,partial:&#x27;Your buddy understands you have a problem but not what to do.&#x27;,wrong:&#x27;Your buddy offers you his spare mouthpiece. That is for &quot;out of air&quot;!&#x27;,none:&#x27;Your buddy keeps looking at the fish.&#x27;}},
-{id:&#x27;fact&#x27;,ch:3,mode:&#x27;construct&#x27;,type:&#x27;work&#x27;,art:&#x27;factory&#x27;,title:&#x27;The Loud Factory&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Taro&#x27;,
+{id:&#x27;fact&#x27;,ch:3,mode:&#x27;construct&#x27;,type:&#x27;work&#x27;,art:&#x27;fact&#x27;,title:&#x27;The Loud Factory&#x27;,tag:&#x27;Construct&#x27;,who:&#x27;Taro&#x27;,
  sit:&#x27;You work in a loud factory. Both of you wear ear plugs. Taro is far away, watching his machine.&#x27;,
  goal:&#x27;Get Taro\&#x27;s attention. Then say: &quot;Stop the machine. Let us eat.&quot;&#x27;,codes:[&#x27;flat_throat&#x27;],knows:[&#x27;flat_throat&#x27;],
  con:{far:1,nl:1,max:3,time:25},need:[&#x27;stopmachine&#x27;,&#x27;eat&#x27;],bad:[],
@@ -528,6 +616,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i&gt;0;i--){var j=Math.floo
 function seen(id){G.seen[id]=1}
 function totalStars(){var t=0;SC.forEach(function(s){t+=G.stars[s.id]||0});return t}
 function rank(){var r=totalStars()/(SC.length*3);return r&gt;=.85?&#x27;Master Agent&#x27;:r&gt;=.6?&#x27;Field Agent&#x27;:r&gt;=.3?&#x27;Rookie&#x27;:&#x27;Trainee&#x27;}
+function TL(sc){return sc.time||(sc.con&amp;&amp;sc.con.time)||20}
 
 /* ---------- the judge: what does the other person understand? ---------- */
 function evaluate(sc,chain,banned){
@@ -563,37 +652,34 @@ function starsFor(r,c,total,sc){
 /* ---------- timer ---------- */
 function stopTimer(){if(G.timer){clearInterval(G.timer);G.timer=null}}
 function startTimer(){stopTimer();G.cur.t0=Date.now();G.timer=setInterval(tick,100)}
-function TL(sc){return sc.time||(sc.con&amp;&amp;sc.con.time)||20}
 function limit(){return TL(G.cur.sc)*1000}
 function tick(){
   var c=G.cur;if(!c)return;var el=Date.now()-c.t0,L=limit(),f=Math.min(1,el/L);
   var b=$(&#x27;tbar&#x27;);if(b){b.style.width=(100-f*100)+&#x27;%&#x27;;b.parentNode.className=&#x27;bar t&#x27;+(f&gt;.75?&#x27; low&#x27;:&#x27;&#x27;);var l=$(&#x27;tlbl&#x27;);if(l)l.textContent=Math.max(0,Math.ceil((L-el)/1000))+&#x27; s&#x27;}
+  var k=$(&#x27;clk&#x27;);if(k){k.style.setProperty(&#x27;--p&#x27;,String(100-f*100));k.className=&#x27;clk&#x27;+(f&gt;.75?&#x27; low&#x27;:&#x27;&#x27;);$(&#x27;clks&#x27;).textContent=Math.max(0,Math.ceil((L-el)/1000))}
   if(G.view==&#x27;play&#x27;){
-    (c.sc.ev||[]).forEach(function(e,i){if(!c.fired[i]&amp;&amp;f&gt;=e.at){c.fired[i]=1;c.evS+=e.s||0;c.log.push(e.t);var lg=$(&#x27;evlog&#x27;);if(lg)lg.innerHTML+=&#x27;&lt;div class=&quot;ev&quot;&gt;&#x27;+e.t+&#x27;&lt;/div&gt;&#x27;;updSusp()}});
+    var chg=false;
+    (c.sc.ev||[]).forEach(function(e,i){if(!c.fired[i]&amp;&amp;f&gt;=e.at){c.fired[i]=1;c.evS+=e.s||0;c.cap=e.t;c.capT=Date.now();if(e.mv)c.mv[e.mv[0]]=(c.mv[e.mv[0]]||0)+e.mv[1];chg=true}});
+    if(c.cap&amp;&amp;Date.now()-c.capT&gt;4000){c.cap=&#x27;&#x27;;chg=true}
+    if(chg)refreshStage();
   }
   if(el&gt;=L){stopTimer();if(G.view==&#x27;play&#x27;){c.late=true;submit()}else if(G.view==&#x27;dq&#x27;||G.view==&#x27;dq2&#x27;){answer(-1)}}
-}
-function updSusp(){
-  var c=G.cur;if(!c||!c.sc.con||!(c.sc.con.watch||[]).length)return;
-  var v=Math.min(100,evaluate(c.sc,c.chain).susp+c.evS),b=$(&#x27;sbar&#x27;);
-  if(b){b.style.width=v+&#x27;%&#x27;;b.parentNode.className=&#x27;bar s&#x27;+(v&gt;=60?&#x27; hot&#x27;:&#x27;&#x27;);var l=$(&#x27;slbl&#x27;);if(l)l.textContent=v+&#x27;%&#x27;}
 }
 
 /* ---------- views ---------- */
 function render(){
   var v=$(&#x27;view&#x27;),h=&#x27;&#x27;;
-  document.querySelectorAll(&#x27;.nav button&#x27;).forEach(function(b){b.className=(b.dataset.v==G.view||(G.view==&#x27;det&#x27;&amp;&amp;b.dataset.v==&#x27;book&#x27;)||(G.view==&#x27;prac&#x27;&amp;&amp;b.dataset.v==&#x27;prac&#x27;)||((G.view==&#x27;play&#x27;||G.view==&#x27;res&#x27;||G.view==&#x27;dq&#x27;||G.view==&#x27;dq2&#x27;||G.view==&#x27;dres&#x27;)&amp;&amp;b.dataset.v==&#x27;miss&#x27;))?&#x27;on&#x27;:&#x27;&#x27;});
+  document.querySelectorAll(&#x27;.nav button&#x27;).forEach(function(b){b.className=&#x27;nav-b&#x27;+((b.dataset.v==G.view||(G.view==&#x27;det&#x27;&amp;&amp;b.dataset.v==&#x27;book&#x27;)||((G.view==&#x27;play&#x27;||G.view==&#x27;res&#x27;||G.view==&#x27;dq&#x27;||G.view==&#x27;dq2&#x27;||G.view==&#x27;dres&#x27;)&amp;&amp;b.dataset.v==&#x27;miss&#x27;))?&#x27; on&#x27;:&#x27;&#x27;)});
   if(G.view==&#x27;home&#x27;)h=vHome();else if(G.view==&#x27;miss&#x27;)h=vMiss();else if(G.view==&#x27;play&#x27;)h=vPlay();else if(G.view==&#x27;res&#x27;)h=vRes();
   else if(G.view==&#x27;dq&#x27;||G.view==&#x27;dq2&#x27;)h=vDq();else if(G.view==&#x27;dres&#x27;)h=vDres();else if(G.view==&#x27;book&#x27;)h=vBook();else if(G.view==&#x27;det&#x27;)h=vDet();else if(G.view==&#x27;prac&#x27;)h=vPrac();
   v.innerHTML=h;
   if(G.view==&#x27;play&#x27;||G.view==&#x27;dq&#x27;||G.view==&#x27;dq2&#x27;){tick()}
-  if(G.view==&#x27;play&#x27;)updSusp();
 }
 function go(v){stopTimer();G.view=v;render();window.scrollTo&amp;&amp;window.scrollTo(0,0)}
 
 function vHome(){
   return &#x27;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;Your mission: say it without a word&lt;/h2&gt;&lt;p&gt;You cannot speak. Maybe you are in a bar, behind a door, or at home with a sore throat. Use your hands and your eyes to get your message across.&lt;/p&gt;&#x27;+
-  &#x27;&lt;p&gt;Read signals, send signals, beat the clock, and do not get noticed. The same signal can mean different things in different places.&lt;/p&gt;&#x27;+
+  &#x27;&lt;p&gt;Every mission is a picture you play inside. Pick a hand card to act it out, tap the person to send it, beat the clock, and do not get noticed. The same signal can mean different things in different places.&lt;/p&gt;&#x27;+
   &#x27;&lt;div class=&quot;chips&quot;&gt;&lt;span class=&quot;chip&quot;&gt;&#x27;+SC.length+&#x27; missions&lt;/span&gt;&lt;span class=&quot;chip&quot;&gt;&#x27;+Object.keys(SIG).length+&#x27; signals&lt;/span&gt;&lt;span class=&quot;chip&quot;&gt;Stars: &#x27;+totalStars()+&#x27; / &#x27;+SC.length*3+&#x27;&lt;/span&gt;&lt;span class=&quot;chip&quot;&gt;Rank: &#x27;+rank()+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;+
   &#x27;&lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;go grow&quot; data-a=&quot;go&quot; data-v=&quot;miss&quot;&gt;Start missions&lt;/button&gt;&lt;button class=&quot;grow&quot; data-a=&quot;go&quot; data-v=&quot;book&quot;&gt;Codebook&lt;/button&gt;&lt;button class=&quot;grow&quot; data-a=&quot;go&quot; data-v=&quot;prac&quot;&gt;Practice&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
 }
@@ -602,7 +688,7 @@ function vMiss(){
   CH.forEach(function(name,ci){
     h+=&#x27;&lt;h2&gt;&#x27;+(ci+1)+&#x27;. &#x27;+name+&#x27;&lt;/h2&gt;&#x27;;
     SC.filter(function(s){return s.ch==ci}).forEach(function(s){
-      h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div style=&quot;width:130px;flex:none&quot;&gt;&#x27;+(ART[s.art]||ART_DEFAULT)()+&#x27;&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;h3 style=&quot;margin:.1em 0&quot;&gt;&#x27;+s.title+&#x27;&lt;/h3&gt;&lt;span class=&quot;tag &#x27;+(s.mode==&#x27;decode&#x27;?&#x27;k&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+s.tag+&#x27;&lt;/span&gt;&lt;div class=&quot;stars&quot;&gt;&#x27;+stars(G.stars[s.id]||0)+&#x27;&lt;/div&gt;&lt;button class=&quot;go sm&quot; data-a=&quot;start&quot; data-v=&quot;&#x27;+s.id+&#x27;&quot;&gt;&#x27;+(G.stars[s.id]!=null?&#x27;Play again&#x27;:&#x27;Play&#x27;)+&#x27;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+      h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;thumb&quot;&gt;&#x27;+stageSVG(s.art,{thumb:1})+&#x27;&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;h3 style=&quot;margin:.1em 0&quot;&gt;&#x27;+s.title+&#x27;&lt;/h3&gt;&lt;span class=&quot;tag &#x27;+(s.mode==&#x27;decode&#x27;?&#x27;k&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+s.tag+&#x27;&lt;/span&gt;&lt;div class=&quot;stars&quot;&gt;&#x27;+stars(G.stars[s.id]||0)+&#x27;&lt;/div&gt;&lt;button class=&quot;go sm&quot; data-a=&quot;start&quot; data-v=&quot;&#x27;+s.id+&#x27;&quot;&gt;&#x27;+(G.stars[s.id]!=null?&#x27;Play again&#x27;:&#x27;Play&#x27;)+&#x27;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
     });
   });
   return h;
@@ -612,25 +698,68 @@ function chips(sc){
   if(c.one)a.push(&#x27;One hand only&#x27;);if(c.far)a.push(&#x27;Far away&#x27;);if(c.dark)a.push(&#x27;Dark&#x27;);if(c.nl)a.push(&#x27;Not looking at you&#x27;);
   (c.watch||[]).forEach(function(w){a.push(&#x27;Watched by &#x27;+w.n)});
   if(c.max)a.push(&#x27;Up to &#x27;+c.max+&#x27; signals&#x27;);a.push(&#x27;Timer: &#x27;+TL(sc)+&#x27; s&#x27;);
-  return &#x27;&lt;div class=&quot;chips&quot;&gt;&#x27;+a.map(function(x,i){return &#x27;&lt;span class=&quot;chip&#x27;+(/Watched|Dark|Far|One|Not/.test(x)?&#x27; w&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+x+&#x27;&lt;/span&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  return &#x27;&lt;div class=&quot;chips&quot;&gt;&#x27;+a.map(function(x){return &#x27;&lt;span class=&quot;chip&#x27;+(/Watched|Dark|Far|One|Not/.test(x)?&#x27; w&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+x+&#x27;&lt;/span&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
 }
-function vPlay(){
-  var c=G.cur,sc=c.sc,con=sc.con||{},h=&#x27;&#x27;;
-  h+=(ART[sc.art]||ART_DEFAULT)();
-  h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;tag&quot;&gt;&#x27;+sc.tag+&#x27;&lt;/span&gt;&lt;span class=&quot;note&quot;&gt;with &#x27;+sc.who+&#x27;&lt;/span&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&#x27;+chips(sc)+
-   &#x27;&lt;div class=&quot;lbl&quot;&gt;&lt;span&gt;Time&lt;/span&gt;&lt;span id=&quot;tlbl&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bar t&quot;&gt;&lt;i id=&quot;tbar&quot; style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
-  if((con.watch||[]).length)h+=&#x27;&lt;div class=&quot;lbl&quot;&gt;&lt;span&gt;Suspicion&lt;/span&gt;&lt;span id=&quot;slbl&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bar s&quot;&gt;&lt;i id=&quot;sbar&quot; style=&quot;width:0&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
-  h+=&#x27;&lt;p&gt;&#x27;+sc.sit+&#x27;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Goal:&lt;/b&gt; &#x27;+sc.goal+&#x27;&lt;/p&gt;&#x27;;
-  if((sc.codes||[]).length){h+=&#x27;&lt;details open&gt;&lt;summary&gt;&lt;b&gt;Your shared codes&lt;/b&gt; &lt;span class=&quot;note&quot;&gt;(made up for this game)&lt;/span&gt;&lt;/summary&gt;&#x27;;sc.codes.forEach(function(id){var s=SIG[id];h+=&#x27;&lt;div class=&quot;row&quot; style=&quot;margin:4px 0&quot;&gt;&lt;div style=&quot;width:62px;flex:none&quot;&gt;&#x27;+sigCard(s)+&#x27;&lt;/div&gt;&lt;div class=&quot;grow ln&quot;&gt;&lt;b&gt;&#x27;+s.n+&#x27;&lt;/b&gt;&lt;br&gt;means: &#x27;+meaning(s,sc.type)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;});h+=&#x27;&lt;/details&gt;&#x27;}
-  h+=&#x27;&lt;div class=&quot;lbl&quot;&gt;&lt;span&gt;Your message (&#x27;+c.chain.length+&#x27; / &#x27;+con.max+&#x27;)&lt;/span&gt;&lt;span&gt;tap a card to add or remove&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;msg&quot; id=&quot;msg&quot;&gt;&#x27;;
-  if(!c.chain.length)h+=&#x27;&lt;span class=&quot;note&quot;&gt;Nothing yet. Pick signals below.&lt;/span&gt;&#x27;;
-  c.chain.forEach(function(id,i){h+=(i?&#x27;&lt;span class=&quot;arrow&quot;&gt;&amp;rarr;&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;button class=&quot;pc sel&quot; data-a=&quot;tog&quot; data-v=&quot;&#x27;+id+&#x27;&quot;&gt;&#x27;+sigCard(SIG[id])+&#x27;&lt;span&gt;&#x27;+SIG[id].n+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;});
-  h+=&#x27;&lt;/div&gt;&lt;div class=&quot;grid&quot;&gt;&#x27;;
-  sc.pal.forEach(function(id){var s=SIG[id],on=c.chain.indexOf(id)&gt;=0,bn=c.banned.indexOf(id)&gt;=0;
-    h+=&#x27;&lt;button class=&quot;pc&#x27;+(on?&#x27; sel&#x27;:&#x27;&#x27;)+(bn?&#x27; bad&#x27;:&#x27;&#x27;)+&#x27;&quot; data-a=&quot;tog&quot; data-v=&quot;&#x27;+id+&#x27;&quot;&#x27;+(bn?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+sigCard(s)+&#x27;&lt;span&gt;&#x27;+s.n+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;});
-  h+=&#x27;&lt;/div&gt;&lt;div id=&quot;evlog&quot;&gt;&#x27;+c.log.map(function(t){return &#x27;&lt;div class=&quot;ev&quot;&gt;&#x27;+t+&#x27;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
-  h+=&#x27;&lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;go grow&quot; data-a=&quot;send&quot;&#x27;+(c.chain.length?&#x27;&#x27;:&#x27; disabled&#x27;)+&#x27;&gt;Send the message&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+
+/* ---------- the stage: the picture is the game ---------- */
+function pc(x,y){return &#x27;left:&#x27;+(x/3.2)+&#x27;%;top:&#x27;+(y/2.2)+&#x27;%&#x27;}
+function curSusp(c){return Math.min(100,evaluate(c.sc,c.chain).susp+c.evS)}
+function clockHTML(){return &#x27;&lt;div class=&quot;clk&quot; id=&quot;clk&quot; style=&quot;--p:100&quot;&gt;&lt;span id=&quot;clks&quot;&gt;&lt;/span&gt;&lt;/div&gt;&#x27;}
+function chainBubble(c,items,pos){
+  if(!c.chain.length)return &#x27;&#x27;;
+  var h=&#x27;&lt;div class=&quot;chain&quot;&gt;&#x27;;
+  c.chain.forEach(function(id,i){
+    var it=items&amp;&amp;items[i],bad=it&amp;&amp;!it.ok,badge=items?(it.ok?(it.unk?&#x27;?&#x27;:&#x27;✓&#x27;):&#x27;✕&#x27;):&#x27;&#x27;;
+    h+=(i?&#x27;&lt;i&gt;›&lt;/i&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;button class=&quot;cc&#x27;+(bad?&#x27; nope&#x27;:&#x27;&#x27;)+&#x27;&quot; data-a=&quot;&#x27;+(c.res?&#x27;x&#x27;:&#x27;tog&#x27;)+&#x27;&quot; data-v=&quot;&#x27;+id+&#x27;&quot; aria-label=&quot;&#x27;+SIG[id].n+(c.res?&#x27;&#x27;:&#x27;, tap to remove&#x27;)+&#x27;&quot;&gt;&#x27;+sigCard(SIG[id])+(c.res?&#x27;&lt;b class=&quot;bd&quot;&gt;&#x27;+badge+&#x27;&lt;/b&gt;&#x27;:(bad?&#x27;&lt;b class=&quot;bd&quot;&gt;✕&lt;/b&gt;&#x27;:&#x27;&#x27;))+&#x27;&lt;/button&gt;&#x27;;
+  });
+  return h+&#x27;&lt;/div&gt;&#x27;;
+}
+function stageInner(c,mode){
+  var sc=c.sc,key=sc.art,S=SCN[key],h=&#x27;&#x27;,st={mv:c.mv,susp:0},con=sc.con||{};
+  var you=castPos(key,&#x27;you&#x27;,c.mv),npc=castPos(key,&#x27;npc&#x27;,c.mv),perf=null,ev=null;
+  if(mode==&#x27;play&#x27;||mode==&#x27;res&#x27;){
+    ev=evaluate(sc,c.chain);st.susp=Math.min(100,ev.susp+c.evS);
+    if(c.res)st.susp=c.res.total;
+    perf=mode==&#x27;play&#x27;&amp;&amp;c.perf?SIG[c.perf]:null;st.you=perf;
+    if(mode==&#x27;res&#x27;){st.react=c.res.noticed?&#x27;noticed&#x27;:c.res.r.status}
+  }else if(mode==&#x27;dq&#x27;){
+    var q=curQ();perf=SIG[q.sig];st.npcSig=perf;if(c.ans){st.mood=(c.pick&gt;=0&amp;&amp;q.opts[c.pick]==q.ans)?&#x27;s&#x27;:&#x27;q&#x27;}
+  }
+  h+=stageSVG(key,st);
+  if(mode!=&#x27;res&#x27;)h+=clockHTML();
+  if(perf&amp;&amp;mode!=&#x27;res&#x27;)h+=&#x27;&lt;div class=&quot;inset&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+sigCard(perf,true)+&#x27;&lt;/div&gt;&#x27;;
+  if(mode==&#x27;play&#x27;){
+    h+=&#x27;&lt;div class=&quot;nm&quot; id=&quot;nm&quot;&gt;&#x27;+(perf?perf.n:&#x27;Pick a hand card&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+    if(c.cap)h+=&#x27;&lt;div class=&quot;cap&quot;&gt;&#x27;+c.cap+&#x27;&lt;/div&gt;&#x27;;
+    h+=chainBubble(c,ev.items,you);
+    S.hot.forEach(function(x){var s=SIG[x.sig];if(!s||sc.pal.indexOf(x.sig)&lt;0)return;
+      h+=&#x27;&lt;button class=&quot;hs&#x27;+(c.chain.indexOf(x.sig)&gt;=0?&#x27; on&#x27;:&#x27;&#x27;)+&#x27;&quot; style=&quot;&#x27;+pc(x.x,x.y)+&#x27;;--r:&#x27;+x.r+&#x27;&quot; data-a=&quot;tog&quot; data-v=&quot;&#x27;+x.sig+&#x27;&quot; aria-label=&quot;&#x27;+s.n+&#x27;&quot; title=&quot;&#x27;+s.n+&#x27;&quot;&gt;&lt;/button&gt;&#x27;});
+    h+=&#x27;&lt;button class=&quot;npc-hit&quot; style=&quot;left:&#x27;+((npc.x-18*npc.s)/3.2)+&#x27;%;top:&#x27;+((npc.y-72*npc.s)/2.2)+&#x27;%;width:&#x27;+(36*npc.s/3.2)+&#x27;%;height:&#x27;+(78*npc.s/2.2)+&#x27;%&quot; data-a=&quot;send&quot;&#x27;+(c.chain.length?&#x27;&#x27;:&#x27; disabled&#x27;)+&#x27; aria-label=&quot;Send your message to &#x27;+sc.who+&#x27;&quot;&gt;&lt;span&gt;&#x27;+(c.chain.length?&#x27;Send to &#x27;+sc.who:&#x27;&#x27;)+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;;
+    h+=&#x27;&lt;div class=&quot;tray&quot; role=&quot;group&quot; aria-label=&quot;Your hand signals&quot;&gt;&#x27;;
+    sc.pal.forEach(function(id){var s=SIG[id],on=c.chain.indexOf(id)&gt;=0,bn=c.banned.indexOf(id)&gt;=0;
+      h+=&#x27;&lt;button class=&quot;tb&#x27;+(on?&#x27; sel&#x27;:&#x27;&#x27;)+(bn?&#x27; bad&#x27;:&#x27;&#x27;)+&#x27;&quot; data-a=&quot;tog&quot; data-v=&quot;&#x27;+id+&#x27;&quot; aria-label=&quot;&#x27;+s.n+&#x27;&quot; title=&quot;&#x27;+s.n+&#x27;&quot;&#x27;+(bn?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+sigCard(s)+&#x27;&lt;/button&gt;&#x27;});
+    h+=&#x27;&lt;/div&gt;&#x27;;
+    if((sc.codes||[]).length){h+=&#x27;&lt;button class=&quot;nb&quot; data-a=&quot;note&quot; aria-label=&quot;Open your notes&quot;&gt;Notes&lt;/button&gt;&#x27;;
+      if(c.note){h+=&#x27;&lt;div class=&quot;npop&quot;&gt;&lt;button class=&quot;sm&quot; data-a=&quot;note&quot;&gt;Close&lt;/button&gt;&lt;b&gt;Your shared codes&lt;/b&gt; &lt;span class=&quot;note&quot;&gt;(made up for this game)&lt;/span&gt;&#x27;;sc.codes.forEach(function(id){var s=SIG[id];h+=&#x27;&lt;div class=&quot;row&quot; style=&quot;margin:4px 0&quot;&gt;&lt;div style=&quot;width:58px;flex:none&quot;&gt;&#x27;+sigCard(s)+&#x27;&lt;/div&gt;&lt;div class=&quot;grow ln&quot;&gt;&lt;b&gt;&#x27;+s.n+&#x27;&lt;/b&gt;&lt;br&gt;means: &#x27;+meaning(s,sc.type)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;});h+=&#x27;&lt;/div&gt;&#x27;}}
+  }else if(mode==&#x27;res&#x27;){
+    var x=c.res,say=x.noticed?&#x27;Someone noticed your signals!&#x27;:(sc.out[x.r.status]||&#x27;&#x27;);
+    h+=chainBubble(c,x.r.items,you);
+    h+=&#x27;&lt;div class=&quot;spk&quot; style=&quot;left:&#x27;+Math.min(58,Math.max(2,(npc.x-34)/3.2))+&#x27;%;top:&#x27;+Math.max(2,(npc.y-118*npc.s)/2.2)+&#x27;%&quot;&gt;&#x27;+say+&#x27;&lt;/div&gt;&#x27;;
+  }else if(mode==&#x27;dq&#x27;){
+    var qq=curQ();
+    h+=&#x27;&lt;div class=&quot;cap&quot;&gt;&#x27;+qq.line+&#x27;&lt;/div&gt;&lt;div class=&quot;opts&quot;&gt;&#x27;;
+    qq.opts.forEach(function(o,i){h+=&#x27;&lt;button class=&quot;ob&#x27;+(c.ans?(o==qq.ans?&#x27; ok&#x27;:i==c.pick?&#x27; no&#x27;:&#x27;&#x27;):&#x27;&#x27;)+&#x27;&quot; data-a=&quot;ans&quot; data-v=&quot;&#x27;+i+&#x27;&quot;&#x27;+(c.ans?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+ph(o)+&#x27;&lt;/button&gt;&#x27;});
+    h+=&#x27;&lt;/div&gt;&#x27;;
+  }
   return h;
+}
+function refreshStage(){var e=$(&#x27;stg&#x27;);if(e)e.innerHTML=stageInner(G.cur,G.view==&#x27;play&#x27;?&#x27;play&#x27;:G.view==&#x27;res&#x27;?&#x27;res&#x27;:&#x27;dq&#x27;)}
+
+function vPlay(){
+  var c=G.cur,sc=c.sc;
+  return &#x27;&lt;div class=&quot;card hdr&quot;&gt;&lt;span class=&quot;tag&quot;&gt;&#x27;+sc.tag+&#x27;&lt;/span&gt;&lt;span class=&quot;note&quot;&gt;with &#x27;+sc.who+&#x27;&lt;/span&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&#x27;+chips(sc)+&#x27;&lt;p&gt;&#x27;+sc.sit+&#x27;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Goal:&lt;/b&gt; &#x27;+sc.goal+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;+
+  &#x27;&lt;div class=&quot;stg&quot; id=&quot;stg&quot;&gt;&#x27;+stageInner(c,&#x27;play&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+  &#x27;&lt;p class=&quot;note&quot;&gt;Tap a hand card to act it out. Tap the glowing spots in the picture, too. Then tap &#x27;+sc.who+&#x27; to send your message.&lt;/p&gt;&#x27;;
 }
 function nline(sc,it){
   var s=SIG[it.id],t=&#x27;&lt;div class=&quot;ln&quot;&gt;&lt;b&gt;&#x27;+s.n+&#x27;&lt;/b&gt;: &#x27;;
@@ -650,11 +779,8 @@ function submit(){
 }
 function vRes(){
   var c=G.cur,sc=c.sc,x=c.res,r=x.r,h=&#x27;&#x27;;
-  var mood=x.noticed?&#x27;a&#x27;:r.status==&#x27;full&#x27;?&#x27;s&#x27;:r.status==&#x27;wrong&#x27;?&#x27;a&#x27;:&#x27;q&#x27;;
-  var speech=x.noticed?&#x27;Someone noticed your signals! The mission is blown.&#x27;:(sc.out[r.status]||&#x27;&#x27;);
-  if(c.late)speech+=&#x27; (You ran out of time.)&#x27;;
-  h+=(ART[sc.art]||ART_DEFAULT)();
-  h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&lt;div class=&quot;res&quot;&gt;&#x27;+face(mood)+&#x27;&lt;div&gt;&lt;div class=&quot;note&quot;&gt;&#x27;+sc.who+&#x27;&lt;/div&gt;&lt;p&gt;&lt;b&gt;&#x27;+speech+&#x27;&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  h+=&#x27;&lt;div class=&quot;stg&quot; id=&quot;stg&quot;&gt;&#x27;+stageInner(c,&#x27;res&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&#x27;+(c.late?&#x27;&lt;p class=&quot;ln&quot;&gt;&lt;b class=&quot;no&quot;&gt;You ran out of time.&lt;/b&gt;&lt;/p&gt;&#x27;:&#x27;&#x27;);
   h+=&#x27;&lt;h3&gt;What happened to each signal&lt;/h3&gt;&#x27;;
   r.items.forEach(function(it){h+=nline(sc,it)});
   if(!r.items.length)h+=&#x27;&lt;p class=&quot;ln&quot;&gt;You sent nothing.&lt;/p&gt;&#x27;;
@@ -675,32 +801,29 @@ function nextOf(sc){var i=SC.indexOf(sc);return SC[i+1]}
 function startScene(id){
   stopTimer();var sc=byId(id);
   (sc.pal||[]).forEach(seen);(sc.codes||[]).forEach(seen);(sc.qs||[]).forEach(function(q){seen(q.sig)});if(sc.p2)seen(sc.p2.sig);
-  G.cur={sc:sc,chain:[],banned:[],att:1,evS:0,fired:{},log:[],late:false,res:null,qi:0,ok:0,ans:false,p2:false,pick:-1};
+  G.cur={sc:sc,chain:[],banned:[],att:1,evS:0,fired:{},mv:{},cap:&#x27;&#x27;,capT:0,note:false,perf:null,late:false,res:null,qi:0,ok:0,ans:false,p2:false,pick:-1};
   G.view=sc.mode==&#x27;decode&#x27;?&#x27;dq&#x27;:&#x27;play&#x27;;render();startTimer();window.scrollTo&amp;&amp;window.scrollTo(0,0);
 }
 function retry(){
   var c=G.cur;c.res.r.items.forEach(function(it){if(!it.ok||it.unk)c.banned.push(it.id)});
-  c.att++;c.chain=[];c.evS=0;c.fired={};c.log=[];c.late=false;G.view=&#x27;play&#x27;;render();startTimer();
+  c.att++;c.chain=[];c.evS=0;c.fired={};c.mv={};c.cap=&#x27;&#x27;;c.perf=null;c.res=null;c.late=false;G.view=&#x27;play&#x27;;render();startTimer();
 }
 
-/* ---------- decode questions ---------- */
+/* ---------- decode questions (the sender acts the signal inside the picture) ---------- */
 function curQ(){var c=G.cur;return G.view==&#x27;dq2&#x27;?c.sc.p2:c.sc.qs[c.qi]}
 function vDq(){
   var c=G.cur,sc=c.sc,q=curQ(),s=SIG[q.sig],h=&#x27;&#x27;,n=G.view==&#x27;dq2&#x27;?1:sc.qs.length;
   seen(q.sig);
-  h+=(ART[sc.art]||ART_DEFAULT)();
-  h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;tag k&quot;&gt;Decode&lt;/span&gt;&lt;span class=&quot;note&quot;&gt;&#x27;+(G.view==&#x27;dq2&#x27;?&#x27;Reply&#x27;:&#x27;Question &#x27;+(c.qi+1)+&#x27; of &#x27;+n)+&#x27;&lt;/span&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&#x27;;
-  if(c.qi==0&amp;&amp;G.view==&#x27;dq&#x27;)h+=&#x27;&lt;p class=&quot;note&quot;&gt;&#x27;+sc.sit+&#x27;&lt;/p&gt;&#x27;;
-  h+=&#x27;&lt;div class=&quot;lbl&quot;&gt;&lt;span&gt;Time&lt;/span&gt;&lt;span id=&quot;tlbl&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bar t&quot;&gt;&lt;i id=&quot;tbar&quot; style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
-  h+=&#x27;&lt;p&gt;&lt;b&gt;&#x27;+q.line+&#x27;&lt;/b&gt;&lt;/p&gt;&#x27;+sigCard(s,true)+&#x27;&lt;p&gt;&lt;b&gt;What does it mean here?&lt;/b&gt;&lt;/p&gt;&#x27;;
-  q.opts.forEach(function(o,i){h+=&#x27;&lt;button class=&quot;opt&#x27;+(c.ans?(o==q.ans?&#x27; ok&#x27;:i==c.pick?&#x27; no&#x27;:&#x27;&#x27;):&#x27;&#x27;)+&#x27;&quot; data-a=&quot;ans&quot; data-v=&quot;&#x27;+i+&#x27;&quot;&#x27;+(c.ans?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+ph(o)+&#x27;&lt;/button&gt;&#x27;});
+  h+=&#x27;&lt;div class=&quot;card hdr&quot;&gt;&lt;span class=&quot;tag k&quot;&gt;Decode&lt;/span&gt;&lt;span class=&quot;note&quot;&gt;&#x27;+(G.view==&#x27;dq2&#x27;?&#x27;Reply&#x27;:&#x27;Question &#x27;+(c.qi+1)+&#x27; of &#x27;+n)+&#x27;&lt;/span&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&#x27;+(c.qi==0&amp;&amp;G.view==&#x27;dq&#x27;?&#x27;&lt;p class=&quot;note&quot;&gt;&#x27;+sc.sit+&#x27;&lt;/p&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  h+=&#x27;&lt;div class=&quot;stg&quot; id=&quot;stg&quot;&gt;&#x27;+stageInner(c,&#x27;dq&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  if(!c.ans)h+=&#x27;&lt;p class=&quot;note&quot;&gt;Watch who is signaling. Tap the bubble that says what the signal means here.&lt;/p&gt;&#x27;;
   if(c.ans){
     var ok=c.pick&gt;=0&amp;&amp;q.opts[c.pick]==q.ans;
-    h+=&#x27;&lt;p class=&quot;&#x27;+(ok?&#x27;ln&#x27;:&#x27;ln&#x27;)+&#x27;&quot;&gt;&lt;b class=&quot;&#x27;+(ok?&#x27;ok&#x27;:&#x27;no&#x27;)+&#x27;&quot;&gt;&#x27;+(c.pick&lt;0?&#x27;Time is up.&#x27;:ok?&#x27;Correct!&#x27;:&#x27;Not quite.&#x27;)+&#x27;&lt;/b&gt; &#x27;+s.n+(s.note?&#x27;. &#x27;+s.note:&#x27;.&#x27;)+&#x27;&lt;/p&gt;&#x27;;
+    h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;ln&quot;&gt;&lt;b class=&quot;&#x27;+(ok?&#x27;ok&#x27;:&#x27;no&#x27;)+&#x27;&quot;&gt;&#x27;+(c.pick&lt;0?&#x27;Time is up.&#x27;:ok?&#x27;Correct!&#x27;:&#x27;Not quite.&#x27;)+&#x27;&lt;/b&gt; &#x27;+s.n+(s.note?&#x27;. &#x27;+s.note:&#x27;.&#x27;)+&#x27;&lt;/p&gt;&#x27;;
     var cx=ctxs(s);if(cx.length&gt;1){h+=&#x27;&lt;table class=&quot;ctx&quot;&gt;&#x27;;cx.forEach(function(k){h+=&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+(CX[k]||k)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+meaning(s,k)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;});h+=&#x27;&lt;/table&gt;&#x27;}
-    h+=&#x27;&lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;&lt;button class=&quot;go grow&quot; data-a=&quot;qnext&quot;&gt;&#x27;+(G.view==&#x27;dq2&#x27;?&#x27;Done&#x27;:c.qi==n-1?&#x27;See results&#x27;:&#x27;Next&#x27;)+&#x27;&lt;/button&gt;&lt;/div&gt;&#x27;;
+    h+=&#x27;&lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;&lt;button class=&quot;go grow&quot; data-a=&quot;qnext&quot;&gt;&#x27;+(G.view==&#x27;dq2&#x27;?&#x27;Done&#x27;:c.qi==n-1?&#x27;See results&#x27;:&#x27;Next&#x27;)+&#x27;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
   }
-  return h+&#x27;&lt;/div&gt;&#x27;;
+  return h;
 }
 function answer(i){
   var c=G.cur;if(c.ans)return;stopTimer();c.ans=true;c.pick=i;var q=curQ();
@@ -719,7 +842,7 @@ function qnext(){
 }
 function vDres(){
   var c=G.cur,sc=c.sc,n=sc.qs.length;
-  return (ART[sc.art]||ART_DEFAULT)()+&#x27;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&lt;p&gt;You read &lt;b&gt;&#x27;+c.ok+&#x27; of &#x27;+n+&#x27;&lt;/b&gt; correctly.&lt;/p&gt;&lt;div class=&quot;stars&quot;&gt;&#x27;+stars(c.st)+&#x27;&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;Open the Codebook to see every signal you met and what it means in other places.&lt;/p&gt;&lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;go grow&quot; data-a=&quot;next&quot;&gt;&#x27;+(nextOf(sc)?&#x27;Next mission&#x27;:&#x27;Back to missions&#x27;)+&#x27;&lt;/button&gt;&lt;button class=&quot;grow&quot; data-a=&quot;start&quot; data-v=&quot;&#x27;+sc.id+&#x27;&quot;&gt;Try again&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  return &#x27;&lt;div class=&quot;stg&quot;&gt;&#x27;+stageSVG(sc.art,{mood:&#x27;s&#x27;})+&#x27;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;&#x27;+sc.title+&#x27;&lt;/h2&gt;&lt;p&gt;You read &lt;b&gt;&#x27;+c.ok+&#x27; of &#x27;+n+&#x27;&lt;/b&gt; correctly.&lt;/p&gt;&lt;div class=&quot;stars&quot;&gt;&#x27;+stars(c.st)+&#x27;&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;Open the Codebook to see every signal you met and what it means in other places.&lt;/p&gt;&lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;go grow&quot; data-a=&quot;next&quot;&gt;&#x27;+(nextOf(sc)?&#x27;Next mission&#x27;:&#x27;Back to missions&#x27;)+&#x27;&lt;/button&gt;&lt;button class=&quot;grow&quot; data-a=&quot;start&quot; data-v=&quot;&#x27;+sc.id+&#x27;&quot;&gt;Try again&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
 }
 
 /* ---------- codebook ---------- */
@@ -784,13 +907,14 @@ function pnext(){var p=G.prac;p.i++;p.ans=false;p.pick=-1;render();if(p.i&lt;p.q
 
 /* ---------- events ---------- */
 document.addEventListener(&#x27;click&#x27;,function(e){
-  var b=e.target.closest?e.target.closest(&#x27;[data-a],[data-v].nav-b&#x27;):null;if(!b)return;
+  var b=e.target.closest?e.target.closest(&#x27;[data-a],.nav-b&#x27;):null;if(!b)return;
   var a=b.dataset.a,v=b.dataset.v,c=G.cur;
-  if(b.parentNode.className==&#x27;nav&#x27;&amp;&amp;!a){if(v==&#x27;prac&#x27;)G.prac=null;go(v);return}
+  if(!a&amp;&amp;b.className.indexOf(&#x27;nav-b&#x27;)&gt;=0){if(v==&#x27;prac&#x27;)G.prac=null;go(v);return}
   if(a==&#x27;go&#x27;){if(v==&#x27;prac&#x27;)G.prac=null;go(v)}
   else if(a==&#x27;start&#x27;)startScene(v);
-  else if(a==&#x27;tog&#x27;){if(!c)return;var i=c.chain.indexOf(v);if(i&gt;=0)c.chain.splice(i,1);else if(c.chain.length&lt;c.sc.con.max)c.chain.push(v);render()}
-  else if(a==&#x27;send&#x27;)submit();
+  else if(a==&#x27;tog&#x27;){if(!c||G.view!=&#x27;play&#x27;)return;var i=c.chain.indexOf(v);if(i&gt;=0){c.chain.splice(i,1);c.perf=c.chain.length?c.chain[c.chain.length-1]:null}else if(c.chain.length&lt;c.sc.con.max){c.chain.push(v);c.perf=v}refreshStage()}
+  else if(a==&#x27;send&#x27;){if(c&amp;&amp;c.chain.length)submit()}
+  else if(a==&#x27;note&#x27;){c.note=!c.note;refreshStage()}
   else if(a==&#x27;retry&#x27;)retry();
   else if(a==&#x27;p2&#x27;){c.ans=false;c.pick=-1;G.view=&#x27;dq2&#x27;;render();startTimer()}
   else if(a==&#x27;ans&#x27;)answer(+v);
@@ -802,13 +926,15 @@ document.addEventListener(&#x27;click&#x27;,function(e){
   else if(a==&#x27;pans&#x27;)pans(+v);
   else if(a==&#x27;pnext&#x27;)pnext();
 });
+function hovName(e){var t=e.target.closest?e.target.closest(&#x27;.tb,.hs&#x27;):null;var n=$(&#x27;nm&#x27;);if(t&amp;&amp;n&amp;&amp;G.view==&#x27;play&#x27;){n.textContent=t.getAttribute(&#x27;aria-label&#x27;)}}
+document.addEventListener(&#x27;pointerover&#x27;,hovName);document.addEventListener(&#x27;focusin&#x27;,hovName);
 render();
 
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div>
-<div class="howto"><h2>How to use</h2><ol><li>Pick a mission. Read the scene, the goal, and the limits: one hand, far away, dark, or being watched.</li><li>In Send missions, tap signal cards to build your message, then press Send. Watch the timer and the Suspicion bar.</li><li>In Decode missions, look at the picture and choose what the signal means in that place.</li><li>See how the other person understood each signal, then try for three stars.</li><li>Open the Codebook to collect signals and see their meanings in different places. Use Practice to train.</li></ol></div>
+<div class="howto"><h2>How to use</h2><ol><li>Pick a mission. Read the goal and the limits: one hand, far away, dark, or being watched.</li><li>Play inside the picture. Tap a hand card on the tray, and your character acts it out. Glowing spots on things in the scene (a door, a glass, a shelf) work too.</li><li>Tap the other person to send your message. Watch the clock, and watch the eyes and view cones of people who might notice you.</li><li>In Decode missions, watch who is signaling in the picture and tap the speech bubble with the right meaning.</li><li>See how the other person reacts, then try for three stars. Open the Codebook to collect signals, and use Practice to train.</li></ol></div>
 <style>.comments .giscus,.comments .giscus-frame{width:100%;max-width:none}.comments .giscus-frame{border:0;color-scheme:light dark;min-height:150px}</style><section class="comments" id="comments"><h2>Comments &amp; reactions</h2><p class="lead">Spotted a mistake, or know a better example? Leave a comment or a reaction. Sign-in with GitHub is required; comments are public.</p><script src="https://giscus.app/client.js" data-repo="Allo6600/Infolocacion" data-repo-id="R_kgDOVwc7rg" data-category="Announcements" data-category-id="DIC_kwDOVwc7rs4DLUXT" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></main>
 <footer><p>This small interactive page was built by AI from a one-line idea: "スパイや友人間のサイレントランゲージ（手話）の事例集 ミッション形式で、潜入捜査突入前の場面で相手が手話を送ってきたとか、主にスパイや友達同士のサイレントランゲージが使えそうな場面をいくつか挙げて、よく使うサイレントランゲージをまとめてほしい。 ASLや少しJSLも最後に取り扱ってほしい。 [Requested format: game — build the page in this form.]".
 It runs in a sealed frame with no network access and stores nothing.</p>
